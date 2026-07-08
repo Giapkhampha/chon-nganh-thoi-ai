@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Báo cáo: Chọn ngành thời AI — HVTC & TMU 2026</title>
+<meta name="description" content="Báo cáo nghiên cứu về chọn ngành khối kinh tế trong kỷ nguyên AI, dựa trên điểm chuẩn 2024–2025 thực tế và phân tích WEF. Có dẫn nguồn đầy đủ.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>">
+
+<style>
+  :root {
+    --bg: #FBFAF6; --surface: #FFFFFF; --surface-2: #F3F0E8;
+    --ink: #22302A; --ink-2: #58655E; --ink-3: #7E8A83; --line: #E4E1D5;
+    --accent: #0E5E52; --accent-soft: #E2EFEA;
+    --gold: #9A6B1F; --gold-soft: #F5EBD3;
+    --risk: #C24A22; --risk-soft: #F8E5DC; --safe: #0B855C; --safe-soft: #DFF0E7;
+    --font-display: Cambria, Georgia, "Times New Roman", serif;
+    --font-body: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121B17; --surface: #1A2620; --surface-2: #22302A;
+      --ink: #E9EDE8; --ink-2: #A9B5AD; --ink-3: #7B877F; --line: #2C3B34;
+      --accent: #5BC0A9; --accent-soft: #14352E;
+      --gold: #D9A84E; --gold-soft: #33290F;
+      --risk: #C75A32; --risk-soft: #3A2118; --safe: #189067; --safe-soft: #14352A;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #FBFAF6; --surface: #FFFFFF; --surface-2: #F3F0E8;
+    --ink: #22302A; --ink-2: #58655E; --ink-3: #7E8A83; --line: #E4E1D5;
+    --accent: #0E5E52; --accent-soft: #E2EFEA;
+    --gold: #9A6B1F; --gold-soft: #F5EBD3;
+    --risk: #C24A22; --risk-soft: #F8E5DC; --safe: #0B855C; --safe-soft: #DFF0E7;
+  }
+  :root[data-theme="dark"] {
+    --bg: #121B17; --surface: #1A2620; --surface-2: #22302A;
+    --ink: #E9EDE8; --ink-2: #A9B5AD; --ink-3: #7B877F; --line: #2C3B34;
+    --accent: #5BC0A9; --accent-soft: #14352E;
+    --gold: #D9A84E; --gold-soft: #33290F;
+    --risk: #C75A32; --risk-soft: #3A2118; --safe: #189067; --safe-soft: #14352A;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--font-body); font-size: 16.5px; line-height: 1.68;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 20px 64px; }
+  p { margin: 0 0 1em; max-width: 70ch; }
+  a { color: var(--accent); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  .masthead { border-bottom: 3px double var(--line); padding: 48px 0 28px; margin-bottom: 8px; }
+  .kicker { font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin: 0 0 12px; }
+  h1 { font-family: var(--font-display); font-size: clamp(28px, 4.6vw, 40px); line-height: 1.2; margin: 0 0 12px; text-wrap: balance; }
+  .byline { color: var(--ink-3); font-size: 14px; }
+
+  h2 {
+    font-family: var(--font-display); font-size: 25px; line-height: 1.3;
+    margin: 44px 0 12px; padding-top: 28px; border-top: 1px solid var(--line);
+  }
+  h2 .no { color: var(--gold); margin-right: 10px; }
+  h3 { font-size: 17.5px; margin: 26px 0 8px; }
+
+  .toc { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 24px; margin: 24px 0; }
+  .toc b { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+  .toc ol { margin: 8px 0 0; padding-left: 22px; }
+  .toc li { margin: 4px 0; }
+  .toc a { text-decoration: none; font-weight: 600; }
+  .toc a:hover { text-decoration: underline; }
+
+  .topbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin: 16px 0 0; }
+  .topbar a {
+    display: inline-block; text-decoration: none; font-size: 14.5px; font-weight: 700;
+    color: var(--accent); background: var(--accent-soft); padding: 8px 18px; border-radius: 999px;
+  }
+  .topbar a:hover { background: var(--accent); color: #fff; }
+  .topbar button {
+    font-family: inherit; font-size: 14px; font-weight: 600; color: var(--accent);
+    background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+    padding: 8px 18px; cursor: pointer;
+  }
+  .topbar button:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+  .keyfacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 24px 0; }
+  .kf { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .kf b { display: block; font-family: var(--font-display); font-size: 26px; color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .kf span { font-size: 13.5px; color: var(--ink-2); }
+
+  .callout { background: var(--gold-soft); border-left: 4px solid var(--gold); border-radius: 0 10px 10px 0; padding: 14px 20px; margin: 20px 0; }
+  .callout.urgent { background: var(--risk-soft); border-left-color: var(--risk); }
+
+  .tbl-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; margin: 18px 0; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  caption { caption-side: top; text-align: left; padding: 14px 16px 4px; font-weight: 700; font-size: 15.5px; }
+  th, td { text-align: left; padding: 9px 16px; border-top: 1px solid var(--line); vertical-align: top; }
+  thead th { border-top: none; font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); background: var(--surface-2); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+  tr.hit td { background: var(--safe-soft); }
+  tr.miss td { background: var(--risk-soft); }
+  .tbl-note { font-size: 13px; color: var(--ink-3); padding: 6px 16px 14px; margin: 0; }
+
+  .chip { display: inline-block; font-size: 12.5px; font-weight: 700; padding: 2px 10px; border-radius: 999px; white-space: nowrap; }
+  .chip.safe { background: var(--safe-soft); color: var(--safe); }
+  .chip.risk { background: var(--risk-soft); color: var(--risk); }
+
+  ul.tight { padding-left: 22px; margin: 0 0 1em; }
+  ul.tight li { margin: 5px 0; max-width: 68ch; }
+  ul.tight li::marker { color: var(--accent); }
+
+  .src-list { padding-left: 22px; font-size: 14.5px; }
+  .src-list li { margin: 8px 0; }
+  .src-list .desc { color: var(--ink-2); }
+  sup a { text-decoration: none; font-weight: 700; }
+
+  footer { margin-top: 48px; padding-top: 20px; border-top: 3px double var(--line); color: var(--ink-3); font-size: 13.5px; }
+
+  @media print {
+    .toc, .topbar { display: none; }
+    body { font-size: 12px; color: #000; background: #fff; }
+    .masthead { padding: 16px 0 12px; }
+    h1 { font-size: 22px; }
+    h2 { margin: 24px 0 8px; padding-top: 16px; }
+    .keyfacts { gap: 8px; }
+    .kf { padding: 10px 12px; }
+    .kf b { font-size: 20px; }
+    table { font-size: 12px; }
+    th, td { padding: 5px 10px; }
+    .tbl-scroll { border-radius: 4px; }
+    .callout { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    tr.hit td, tr.miss td { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    a { color: #000; text-decoration: underline; }
+    a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9px; color: #555; word-break: break-all; }
+    a[href^="#"]::after { content: ""; }
+    .wrap { max-width: 100%; padding: 0 10px 20px; }
+    @page { margin: 1.5cm; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="masthead">
+    <p class="kicker">Báo cáo nghiên cứu · Hoàn thành ngày 08/7/2026</p>
+    <h1>Chọn ngành khối kinh tế trong kỷ nguyên AI: Dữ liệu thực tế từ Học viện Tài chính &amp; Đại học Thương mại</h1>
+    <p class="byline">Phạm vi: điểm chuẩn 2024–2025 của hai trường · nghiên cứu quốc tế về AI và việc làm · quy chế tuyển sinh 2026. Trường hợp minh hoạ: thí sinh khối D01 đạt 25.75 điểm (Toán 7.5 – Văn 9.25 – Tiếng Anh 9.0). Toàn bộ số liệu có dẫn nguồn ở mục 6.</p>
+
+    <div class="topbar">
+      <a href="index.html">&larr; Quay lại công cụ tương tác</a>
+      <button onclick="window.print()" type="button">&#128438; In / Lưu PDF</button>
+    </div>
+  </div>
+
+  <div class="toc">
+    <b>Mục lục</b>
+    <ol>
+      <li><a href="#s1">Tóm tắt cho người bận rộn</a></li>
+      <li><a href="#s2">AI đang thay đổi việc làm ra sao — số liệu quốc tế và Việt Nam</a></li>
+      <li><a href="#s3">Bảng điểm chuẩn thực tế 2025 (và 2024) của hai trường</a></li>
+      <li><a href="#s4">Phân tích trường hợp: 25.75 điểm khối D01 đỗ được đâu?</a></li>
+      <li><a href="#s5">Quy chế tuyển sinh 2026 — thay đổi quan trọng và các mốc thời gian</a></li>
+      <li><a href="#s6">Danh mục nguồn</a></li>
+    </ol>
+  </div>
+
+  <h2 id="s1"><span class="no">1.</span>Tóm tắt cho người bận rộn</h2>
+  <div class="keyfacts">
+    <div class="kf"><b>+78 triệu</b><span>việc làm ròng toàn cầu được tạo thêm đến 2030 (170 triệu mới − 92 triệu mất đi) — WEF 2025 <sup><a href="#src1">[1]</a></sup></span></div>
+    <div class="kf"><b>15</b><span>nguyện vọng tối đa được đăng ký năm 2026 — thay đổi lớn so với "không giới hạn" trước đây <sup><a href="#src7">[7]</a></sup></span></div>
+    <div class="kf"><b>17h 14/7/2026</b><span>hạn chót đăng ký/điều chỉnh nguyện vọng trên hệ thống của Bộ GD&amp;ĐT <sup><a href="#src8">[8]</a></sup></span></div>
+    <div class="kf"><b>200.000</b><span>nhân sự logistics Việt Nam còn thiếu đến năm 2030 — VLA <sup><a href="#src5">[5]</a></sup></span></div>
+  </div>
+  <ul class="tight">
+    <li><strong>AI không xoá ngành, AI xoá "tầng công việc" thấp nhất trong ngành.</strong> Cùng gốc đào tạo kế toán – tài chính: nhân viên nhập liệu và giao dịch viên quầy nằm trong nhóm nghề suy giảm nhanh nhất thế giới, trong khi phân tích dữ liệu, quản trị rủi ro, fintech nằm trong nhóm tăng trưởng nhanh nhất <sup><a href="#src1">[1]</a>, <a href="#src2">[2]</a></sup>.</li>
+    <li><strong>Mức 25.75 (khối D01) là mức điểm có nhiều cửa thật sự</strong>: theo mặt bằng điểm chuẩn 2025, mức này vượt điểm chuẩn của 8/11 chương trình chuẩn tại Học viện Tài chính và khoảng một nửa số chương trình tại ĐH Thương mại (chi tiết mục 4).</li>
+    <li><strong>Thay đổi 2026 buộc phải đăng ký có chiến thuật hơn:</strong> chỉ còn tối đa 15 nguyện vọng, nên cần chia tầng ước mơ – vừa tầm – an toàn thay vì rải thảm.</li>
+    <li><strong>Khuyến nghị chính:</strong> ưu tiên các chương trình gắn với <em>xét đoán, phân tích, chứng chỉ nghề nghiệp và vận hành thực địa</em> (kiểm toán, phân tích tài chính, khoa học dữ liệu tài chính, logistics, marketing chiến lược) thay vì các vị trí nghiệp vụ lặp lại.</li>
+  </ul>
+
+  <h2 id="s2"><span class="no">2.</span>AI đang thay đổi việc làm ra sao — số liệu thực tế</h2>
+  <h3>2.1. Bức tranh toàn cầu (WEF, Future of Jobs Report 2025)</h3>
+  <p>Báo cáo Tương lai Việc làm 2025 của Diễn đàn Kinh tế Thế giới — khảo sát hơn 1.000 doanh nghiệp lớn toàn cầu — dự báo đến năm 2030: <strong>170 triệu việc làm mới</strong> được tạo ra, <strong>92 triệu việc làm</strong> bị thay thế, tương đương mức xáo trộn 22% tổng số việc làm hiện có <sup><a href="#src1">[1]</a></sup>.</p>
+  <p>Điều đáng chú ý cho khối kinh tế: các nghề <strong>suy giảm nhanh nhất</strong> mà WEF nêu tên gần như đều là "tầng nghiệp vụ lặp lại" của ngành tài chính – thương mại <sup><a href="#src2">[2]</a></sup>:</p>
+  <ul class="tight">
+    <li><span class="chip risk">Suy giảm</span> Nhân viên nhập dữ liệu; giao dịch viên ngân hàng; nhân viên bưu chính; thu ngân và bán vé; trợ lý hành chính – thư ký; và cả <em>kế toán – kiểm toán viên làm nghiệp vụ ghi sổ thuần tuý</em>.</li>
+    <li><span class="chip safe">Tăng trưởng</span> Chuyên gia dữ liệu lớn; kỹ sư công nghệ tài chính (fintech); chuyên gia AI và học máy; các vai trò chuỗi cung ứng – vận hành; cùng nhóm kỹ năng được săn đón nhất: <em>tư duy phân tích</em> và <em>AI &amp; dữ liệu lớn</em>.</li>
+  </ul>
+  <p><strong>Cách đọc đúng:</strong> "kế toán – kiểm toán" xuất hiện ở cột suy giảm không có nghĩa ngành học này chết. Phần bị máy thay là đối chiếu – ghi sổ – nhập liệu; phần xét đoán, ký báo cáo chịu trách nhiệm pháp lý, tư vấn và phát hiện gian lận vẫn thuộc về con người có chứng chỉ hành nghề (ACCA, ICAEW, CPA). Nghề dịch chuyển lên tầng cao hơn — người không chịu dịch chuyển mới là người bị thay.</p>
+
+  <h3>2.2. Số liệu Việt Nam: ví dụ ngành logistics</h3>
+  <p>Theo Hiệp hội Doanh nghiệp dịch vụ Logistics Việt Nam (VLA), ngành logistics trong nước tăng trưởng <strong>14–16%/năm</strong>, nhưng đến năm 2030 dự kiến thiếu hụt khoảng <strong>200.000 nhân sự</strong>; hiện chỉ khoảng <strong>5–7% lao động</strong> trong ngành được đào tạo bài bản, và hơn 85% doanh nghiệp phải tự đào tạo người <sup><a href="#src5">[5]</a>, <a href="#src6">[6]</a></sup>. Đây là minh hoạ điển hình cho nhóm ngành "càng tự động hoá càng khát người biết vận hành".</p>
+
+  <h2 id="s3"><span class="no">3.</span>Điểm chuẩn thực tế 2025 (và 2024) của hai trường</h2>
+  <p>Cả hai trường xét theo thang 30, điểm thi tốt nghiệp THPT, công bố ngày 22/8/2025. Học viện Tài chính dao động <strong>21 – 26.6</strong> <sup><a href="#src3">[3]</a></sup>; ĐH Thương mại dao động <strong>22.5 – 27.8</strong> <sup><a href="#src4">[4]</a></sup>.</p>
+
+  <div class="tbl-scroll">
+    <table>
+      <caption>Bảng 1 — Học viện Tài chính: điểm chuẩn THPT các chương trình chuẩn <sup><a href="#src3">[3]</a></sup></caption>
+      <thead><tr><th>Ngành / chương trình</th><th class="num">2025</th><th class="num">2024</th></tr></thead>
+      <tbody>
+        <tr><td>Kiểm toán</td><td class="num">26.60</td><td class="num">—</td></tr>
+        <tr><td>Tài chính – Ngân hàng 2 (Tài chính doanh nghiệp, Phân tích tài chính)</td><td class="num">26.31</td><td class="num">26.85</td></tr>
+        <tr><td>Marketing</td><td class="num">26.23</td><td class="num">—</td></tr>
+        <tr><td>Kinh tế đầu tư</td><td class="num">25.56</td><td class="num">—</td></tr>
+        <tr><td>Khoa học dữ liệu trong tài chính</td><td class="num">25.52</td><td class="num">—</td></tr>
+        <tr><td>Tài chính – Ngân hàng 1 (Thuế, Hải quan &amp; nghiệp vụ ngoại thương, Tài chính quốc tế)</td><td class="num">25.47</td><td class="num">26.38</td></tr>
+        <tr><td>Kinh tế và quản lý nguồn lực tài chính</td><td class="num">25.43</td><td class="num">26.13*</td></tr>
+        <tr><td>Tài chính – Ngân hàng 3 (Ngân hàng, Đầu tư tài chính)</td><td class="num">25.40</td><td class="num">—</td></tr>
+        <tr><td>Kế toán (Kế toán doanh nghiệp; Kế toán công)</td><td class="num">25.01</td><td class="num">26.45</td></tr>
+        <tr><td>Quản trị doanh nghiệp</td><td class="num">24.98</td><td class="num">26.22*</td></tr>
+        <tr><td>Tiếng Anh tài chính – kế toán</td><td class="num">24.10</td><td class="num">—</td></tr>
+      </tbody>
+    </table>
+    <p class="tbl-note">Nhóm chương trình định hướng chứng chỉ quốc tế và một số ngành mới của HVTC năm 2025 lấy từ 21 điểm. (*) Số 2024 của ngành "Kinh tế" và "Quản trị kinh doanh" — tên chương trình có điều chỉnh giữa hai năm. Ô "—" là dữ liệu chưa xác minh được từ nguồn công khai, không suy đoán.</p>
+  </div>
+
+  <div class="tbl-scroll">
+    <table>
+      <caption>Bảng 2 — Đại học Thương mại: điểm chuẩn THPT 2025 <sup><a href="#src4">[4]</a></sup></caption>
+      <thead><tr><th>Ngành / chương trình</th><th class="num">Hệ chuẩn 2025</th><th class="num">Hệ IPOP** 2025</th></tr></thead>
+      <tbody>
+        <tr><td>Logistics và Quản lý chuỗi cung ứng / Logistics &amp; Xuất nhập khẩu</td><td class="num">27.8</td><td class="num">26.6</td></tr>
+        <tr><td>Thương mại điện tử</td><td class="num">27.6</td><td class="num">—</td></tr>
+        <tr><td>Marketing số</td><td class="num">27.5</td><td class="num">—</td></tr>
+        <tr><td>Marketing thương mại</td><td class="num">27.3</td><td class="num">—</td></tr>
+        <tr><td>Kinh doanh quốc tế</td><td class="num">26.8</td><td class="num">26.3</td></tr>
+        <tr><td>Kinh tế quốc tế</td><td class="num">26.6</td><td class="num">—</td></tr>
+        <tr><td>Tài chính – Ngân hàng thương mại / Tài chính – Ngân hàng</td><td class="num">26.1</td><td class="num">25.4</td></tr>
+        <tr><td>Quản trị kinh doanh</td><td class="num">25.8</td><td class="num">25.4</td></tr>
+        <tr><td>Kế toán doanh nghiệp / Kế toán tích hợp ICAEW CFAB</td><td class="num">25.8</td><td class="num">24.0</td></tr>
+        <tr><td>Kiểm toán / Kiểm toán tích hợp ICAEW CFAB</td><td class="num">25.7</td><td class="num">24.0</td></tr>
+        <tr><td>Quản trị nhân lực doanh nghiệp / Quản trị nhân lực</td><td class="num">25.6</td><td class="num">24.8</td></tr>
+        <tr><td>Luật kinh tế / Luật kinh doanh</td><td class="num">25.4</td><td class="num">24.7</td></tr>
+        <tr><td>Tài chính công</td><td class="num">25.2</td><td class="num">—</td></tr>
+        <tr><td>Quản lý kinh tế / Kinh tế và Quản lý đầu tư</td><td class="num">25.1</td><td class="num">24.7</td></tr>
+        <tr><td>Kinh tế số</td><td class="num">25.1</td><td class="num">—</td></tr>
+        <tr><td>Quản trị khách sạn</td><td class="num">—</td><td class="num">25.1</td></tr>
+        <tr><td>Hệ thống thông tin quản lý / Hệ thống thông tin</td><td class="num">24.8</td><td class="num">24.2</td></tr>
+        <tr><td>Quản trị kinh doanh (tiếng Pháp thương mại)</td><td class="num">22.5</td><td class="num">—</td></tr>
+      </tbody>
+    </table>
+    <p class="tbl-note">(**) IPOP: chương trình định hướng chuyên sâu nghề nghiệp quốc tế — nhiều tiếng Anh và thực hành hơn, học phí 2025–2026 khoảng 38.5 triệu đồng/năm so với 24–28 triệu đồng/năm của hệ chuẩn <sup><a href="#src4">[4]</a></sup>. Năm 2024, điểm chuẩn TMU dao động 24.5–27 với ba ngành cao nhất (27 điểm) là Marketing thương mại, Marketing số và Kinh doanh quốc tế <sup><a href="#src9">[9]</a></sup>.</p>
+  </div>
+
+  <div class="callout"><strong>Nhận xét về xu hướng:</strong> điểm chuẩn HVTC 2025 <em>giảm khoảng 0.5–1.4 điểm</em> so với 2024 ở các ngành so sánh được (đề thi 2025 khó hơn), trong khi nhóm ngành "hot" của TMU (logistics, marketing, TMĐT) lại <em>tăng lên trên 27</em>. Bài học: không thể lấy điểm chuẩn một năm làm chân lý — phải chia tầng nguyện vọng.</div>
+
+  <h2 id="s4"><span class="no">4.</span>Phân tích trường hợp: 25.75 điểm khối D01</h2>
+  <p>Thí sinh minh hoạ: <strong>Toán 7.5 + Văn 9.25 + Tiếng Anh 9.0 = 25.75</strong> (chưa tính điểm ưu tiên nếu có). Đối chiếu với mặt bằng điểm chuẩn 2025:</p>
+
+  <div class="tbl-scroll">
+    <table>
+      <caption>Bảng 3 — 25.75 điểm so với điểm chuẩn 2025 (chênh lệch dương = vượt chuẩn năm ngoái)</caption>
+      <thead><tr><th>Lựa chọn tiêu biểu</th><th class="num">Chuẩn 2025</th><th class="num">Chênh lệch</th><th>Đánh giá</th></tr></thead>
+      <tbody>
+        <tr class="miss"><td>TMU — Logistics &amp; QLCCU (hệ chuẩn)</td><td class="num">27.8</td><td class="num">−2.05</td><td>Ngoài tầm theo mặt bằng 2025</td></tr>
+        <tr class="miss"><td>TMU — Marketing thương mại</td><td class="num">27.3</td><td class="num">−1.55</td><td>Rất khó, chỉ đặt nếu thật sự mê</td></tr>
+        <tr class="miss"><td>TMU — Kinh doanh quốc tế</td><td class="num">26.8</td><td class="num">−1.05</td><td>Rất khó</td></tr>
+        <tr class="miss"><td>HVTC — Kiểm toán</td><td class="num">26.6</td><td class="num">−0.85</td><td>Nguyện vọng ước mơ</td></tr>
+        <tr class="miss"><td>TMU — Logistics &amp; XNK (IPOP)</td><td class="num">26.6</td><td class="num">−0.85</td><td>Nguyện vọng ước mơ</td></tr>
+        <tr class="miss"><td>HVTC — TCNH 2 (Phân tích tài chính)</td><td class="num">26.31</td><td class="num">−0.56</td><td>Ước mơ — đáng đặt trên cùng</td></tr>
+        <tr class="miss"><td>TMU — Quản trị kinh doanh / Kế toán DN</td><td class="num">25.8</td><td class="num">−0.05</td><td>Sát nút — rất đáng đặt</td></tr>
+        <tr class="hit"><td>TMU — Kiểm toán</td><td class="num">25.7</td><td class="num">+0.05</td><td>Sát nút — khả quan</td></tr>
+        <tr class="hit"><td>HVTC — Kinh tế đầu tư</td><td class="num">25.56</td><td class="num">+0.19</td><td>Khả quan</td></tr>
+        <tr class="hit"><td>HVTC — Khoa học dữ liệu trong tài chính</td><td class="num">25.52</td><td class="num">+0.23</td><td>Khả quan</td></tr>
+        <tr class="hit"><td>HVTC — TCNH 1 / TCNH 3</td><td class="num">25.47 / 25.40</td><td class="num">+0.28 / +0.35</td><td>Khả quan</td></tr>
+        <tr class="hit"><td>TMU — Quản trị nhân lực DN / Luật kinh tế / TCNH IPOP</td><td class="num">25.6 / 25.4 / 25.4</td><td class="num">+0.15 → +0.35</td><td>Khả quan</td></tr>
+        <tr class="hit"><td>HVTC — Kế toán</td><td class="num">25.01</td><td class="num">+0.74</td><td>An toàn tương đối</td></tr>
+        <tr class="hit"><td>TMU — Kinh tế số / Tài chính công / HTTT quản lý / các IPOP 24–25</td><td class="num">24.0 – 25.2</td><td class="num">+0.55 → +1.75</td><td>An toàn tương đối</td></tr>
+      </tbody>
+    </table>
+    <p class="tbl-note">Chênh lệch tính trên điểm chuẩn 2025 — chỉ mang tính tham chiếu vì điểm chuẩn 2026 phụ thuộc độ khó đề thi và lượng hồ sơ từng năm (xem biến động 2024→2025 ở mục 3).</p>
+  </div>
+
+  <h3>Kết luận trường hợp</h3>
+  <ul class="tight">
+    <li>Với 25.75 điểm D01, thí sinh <strong>gần như chắc chắn có chỗ học tốt</strong> ở một trong hai trường nếu xếp nguyện vọng thành 3 tầng trong giới hạn 15 nguyện vọng.</li>
+    <li>Điểm tiếng Anh 9.0 và Văn 9.25 là lợi thế rõ cho các ngành giao tiếp – phân tích – quốc tế: kiểm toán theo chuẩn ACCA/ICAEW, marketing, kinh doanh quốc tế, và các chương trình IPOP giàu tiếng Anh.</li>
+    <li>Kết hợp tiêu chí "sức đề kháng AI" (mục 2): các lựa chọn đáng giá nhất trong tầm điểm là <strong>Kiểm toán (TMU 25.7; HVTC 26.6 làm ước mơ), Khoa học dữ liệu trong tài chính (HVTC 25.52), TCNH hướng phân tích – rủi ro (HVTC 25.4–26.31), Logistics IPOP (TMU 26.6 làm ước mơ)</strong> và lưới an toàn là Kế toán HVTC 25.01, Kế toán/Kiểm toán ICAEW CFAB IPOP 24.0 của TMU.</li>
+  </ul>
+
+  <h2 id="s5"><span class="no">5.</span>Quy chế 2026 — thay đổi quan trọng và mốc thời gian</h2>
+  <div class="callout urgent"><strong>Thay đổi lớn nhất năm 2026:</strong> thí sinh chỉ được đăng ký <strong>tối đa 15 nguyện vọng</strong> (các năm trước không giới hạn). Trong thời gian hệ thống mở vẫn được điều chỉnh, bổ sung <em>không giới hạn số lần</em> <sup><a href="#src7">[7]</a></sup>. Vì vậy mỗi nguyện vọng đều quý — cần chia tầng thay vì rải thảm.</div>
+  <div class="tbl-scroll">
+    <table>
+      <caption>Bảng 4 — Các mốc thời gian xét tuyển 2026 <sup><a href="#src8">[8]</a></sup></caption>
+      <thead><tr><th>Thời gian</th><th>Sự kiện</th></tr></thead>
+      <tbody>
+        <tr><td class="num">02/7 → 17h00 ngày 14/7/2026</td><td>Đăng ký, điều chỉnh nguyện vọng trên hệ thống của Bộ GD&amp;ĐT</td></tr>
+        <tr><td class="num">15/7 → 17h00 ngày 21/7/2026</td><td>Nộp lệ phí xét tuyển trực tuyến</td></tr>
+        <tr><td class="num">04/8 → 10/8/2026</td><td>Hệ thống lọc ảo, xử lý nguyện vọng</td></tr>
+        <tr><td class="num">Trước 17h00 ngày 13/8/2026</td><td>Các trường công bố điểm chuẩn và kết quả trúng tuyển đợt 1</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Nguyên tắc xét tuyển không đổi: hệ thống xét từ nguyện vọng 1 trở xuống, thí sinh <strong>chỉ trúng một nguyện vọng cao nhất đủ điểm</strong>; nguyện vọng xếp sau không bị "trừ ưu tiên" so với thí sinh khác — chỉ so điểm. Do đó đặt nguyện vọng ước mơ ở trên cùng không gây rủi ro cho các nguyện vọng phía dưới.</p>
+
+  <h2 id="s6"><span class="no">6.</span>Danh mục nguồn</h2>
+  <ol class="src-list">
+    <li id="src1"><a href="https://www.weforum.org/press/2025/01/future-of-jobs-report-2025-78-million-new-job-opportunities-by-2030-but-urgent-upskilling-needed-to-prepare-workforces/">WEF — Future of Jobs Report 2025: 78 Million New Job Opportunities by 2030</a> <span class="desc">— thông cáo chính thức: 170 triệu việc mới, 92 triệu việc mất, 22% xáo trộn đến 2030.</span></li>
+    <li id="src2"><a href="https://www.weforum.org/stories/2025/01/future-of-jobs-report-2025-the-fastest-growing-and-declining-jobs/">WEF — The fastest growing and declining jobs (2025)</a> <span class="desc">— danh sách nghề suy giảm (nhập liệu, giao dịch viên ngân hàng, thu ngân, kế toán ghi sổ…) và nghề tăng trưởng (dữ liệu lớn, fintech, AI/ML…).</span></li>
+    <li id="src3"><a href="https://vnexpress.net/diem-chuan-hoc-vien-tai-chinh-aof-2025-chinh-xac-nhat-4928772.html">VnExpress — Điểm chuẩn Học viện Tài chính 2025</a> <span class="desc">— khoảng 21–26.6, Kiểm toán cao nhất; đối chiếu chi tiết từng ngành qua <a href="https://diemthi.tuyensinh247.com/diem-chuan/hoc-vien-tai-chinh-HTC.html">Tuyensinh247</a> và <a href="https://vietjack.com/diem-chuan-dai-hoc/hoc-vien-tai-chinh.jsp">VietJack</a> (kèm số 2024).</span></li>
+    <li id="src4"><a href="https://xaydungchinhsach.chinhphu.vn/diem-chuan-truong-dai-hoc-thuong-mai-nam-2025-119250822162055534.htm">Cổng TTĐT Chính phủ — Điểm chuẩn Trường ĐH Thương mại 2025</a> <span class="desc">— bảng đầy đủ hệ chuẩn + IPOP; học phí và tổng quan qua <a href="https://vnexpress.net/diem-chuan-dai-hoc-thuong-mai-tmu-2025-chi-tiet-4929184.html">VnExpress</a> và <a href="https://tuoitre.vn/truong-dai-hoc-thuong-mai-diem-chuan-cao-nhat-27-8-20250820091604407.htm">Tuổi Trẻ</a>.</span></li>
+    <li id="src5"><a href="https://nguoiquansat.vn/nam-2030-nganh-logistics-tai-viet-nam-se-thieu-hut-khoang-200-000-nhan-su-186562.html">Người Quan Sát — Năm 2030 ngành logistics Việt Nam thiếu hụt khoảng 200.000 nhân sự</a> <span class="desc">— dẫn số liệu Hiệp hội Doanh nghiệp dịch vụ Logistics Việt Nam (VLA).</span></li>
+    <li id="src6"><a href="https://vov.gov.vn/thieu-va-yeu-nhan-luc-logistics-viet-nam-kho-but-pha-dtnew-293494">VOV — Thiếu và yếu nhân lực, logistics Việt Nam khó bứt phá</a> <span class="desc">— chỉ 5–7% lao động logistics được đào tạo bài bản; ngành tăng trưởng 14–16%/năm.</span></li>
+    <li id="src7"><a href="https://media.chinhphu.vn/bo-gddt-chot-so-luong-nguyen-vong-xet-tuyen-dai-hoc-nam-2026-102260505112110003.htm">Cổng TTĐT Chính phủ — Bộ GD&amp;ĐT chốt số lượng nguyện vọng xét tuyển đại học 2026</a> <span class="desc">— tối đa 15 nguyện vọng; điều chỉnh không giới hạn số lần khi hệ thống mở.</span></li>
+    <li id="src8"><a href="https://xaydungchinhsach.chinhphu.vn/tuyen-sinh-2026-cac-moc-thoi-gian-quan-trong-thi-sinh-can-nho-119260206155449664.htm">Cổng TTĐT Chính phủ — Tuyển sinh 2026: các mốc thời gian quan trọng</a> <span class="desc">— đăng ký 2/7–14/7; lệ phí 15/7–21/7; công bố trúng tuyển trước 17h 13/8/2026.</span></li>
+    <li id="src9"><a href="https://vietjack.com/diem-chuan-dai-hoc/dai-hoc-thuong-mai.jsp">VietJack — Điểm chuẩn ĐH Thương mại các năm</a> <span class="desc">— dữ liệu 2024: dao động 24.5–27, ba ngành 27 điểm.</span></li>
+  </ol>
+
+  <footer>
+    <p><strong>Giới hạn của báo cáo:</strong> điểm chuẩn 2026 chưa tồn tại tại thời điểm viết (công bố trước 17h ngày 13/8/2026); mọi đối chiếu dựa trên mặt bằng 2024–2025. Một số ô dữ liệu 2024 để trống do chưa xác minh được từ nguồn công khai — báo cáo không suy đoán số liệu. Tỷ lệ rủi ro nghề nghiệp là dự báo xu hướng của các tổ chức nghiên cứu, không phải cam kết về tương lai của bất kỳ cá nhân nào.</p>
+    <p>Báo cáo đi kèm <a href="index.html">ứng dụng tương tác "La bàn chọn ngành thời AI"</a> — nơi có thể nhập điểm bất kỳ và hỏi đáp trực tiếp trên bộ dữ liệu này.</p>
+  </footer>
+</div>
+
+</body>
+</html>

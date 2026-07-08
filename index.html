@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La bàn chọn ngành thời AI — HVTC & TMU 2026</title>
+<meta name="description" content="Công cụ tương tác giúp phụ huynh và thí sinh chọn ngành khối kinh tế tại Học viện Tài chính và ĐH Thương mại, dựa trên điểm chuẩn 2024–2025 và phân tích tác động AI đến việc làm.">
+<meta property="og:title" content="La bàn chọn ngành thời AI — HVTC & TMU 2026">
+<meta property="og:description" content="Nhập điểm thi THPT, nhận phân tích 39 chương trình chia 3 tầng: ước mơ – vừa tầm – an toàn. Kèm chatbot hỏi đáp và lộ trình 4 năm.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧭</text></svg>">
+
+<style>
+  :root {
+    --bg: #FBFAF6; --surface: #FFFFFF; --surface-2: #F3F0E8;
+    --ink: #22302A; --ink-2: #58655E; --ink-3: #7E8A83; --line: #E4E1D5;
+    --accent: #0E5E52; --accent-strong: #0A4A41; --accent-soft: #E2EFEA; --on-accent: #FFFFFF;
+    --gold: #9A6B1F; --gold-soft: #F5EBD3;
+    --risk: #C24A22; --risk-soft: #F8E5DC; --safe: #0B855C; --safe-soft: #DFF0E7;
+    --shadow: 0 1px 2px rgba(34,48,42,.06), 0 6px 20px rgba(34,48,42,.07);
+    --radius: 14px;
+    --font-display: Cambria, Georgia, "Times New Roman", serif;
+    --font-body: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121B17; --surface: #1A2620; --surface-2: #22302A;
+      --ink: #E9EDE8; --ink-2: #A9B5AD; --ink-3: #7B877F; --line: #2C3B34;
+      --accent: #5BC0A9; --accent-strong: #7BD3BF; --accent-soft: #14352E; --on-accent: #0E1F1A;
+      --gold: #D9A84E; --gold-soft: #33290F;
+      --risk: #C75A32; --risk-soft: #3A2118; --safe: #189067; --safe-soft: #14352A;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25);
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #FBFAF6; --surface: #FFFFFF; --surface-2: #F3F0E8;
+    --ink: #22302A; --ink-2: #58655E; --ink-3: #7E8A83; --line: #E4E1D5;
+    --accent: #0E5E52; --accent-strong: #0A4A41; --accent-soft: #E2EFEA; --on-accent: #FFFFFF;
+    --gold: #9A6B1F; --gold-soft: #F5EBD3;
+    --risk: #C24A22; --risk-soft: #F8E5DC; --safe: #0B855C; --safe-soft: #DFF0E7;
+    --shadow: 0 1px 2px rgba(34,48,42,.06), 0 6px 20px rgba(34,48,42,.07);
+  }
+  :root[data-theme="dark"] {
+    --bg: #121B17; --surface: #1A2620; --surface-2: #22302A;
+    --ink: #E9EDE8; --ink-2: #A9B5AD; --ink-3: #7B877F; --line: #2C3B34;
+    --accent: #5BC0A9; --accent-strong: #7BD3BF; --accent-soft: #14352E; --on-accent: #0E1F1A;
+    --gold: #D9A84E; --gold-soft: #33290F;
+    --risk: #C75A32; --risk-soft: #3A2118; --safe: #189067; --safe-soft: #14352A;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; animation: none !important; }
+  }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--font-body); font-size: 17px; line-height: 1.68;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+  p { margin: 0 0 1em; }
+  a { color: var(--accent); }
+  button { font-family: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  .hero {
+    background: radial-gradient(1200px 420px at 85% -60%, var(--accent-soft), transparent 70%), var(--bg);
+    border-bottom: 1px solid var(--line);
+    padding: 48px 0 36px;
+  }
+  .eyebrow { font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+  h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(30px, 5vw, 42px); line-height: 1.18; margin: 0 0 14px; text-wrap: balance; }
+  .lead { font-size: 18.5px; color: var(--ink-2); max-width: 62ch; }
+  .hero-links { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-block; text-decoration: none; cursor: pointer;
+    font-size: 16px; font-weight: 700;
+    padding: 12px 22px; border-radius: 999px; border: 1px solid transparent;
+  }
+  .btn-primary { background: var(--accent); color: var(--on-accent); }
+  .btn-primary:hover { background: var(--accent-strong); }
+  .btn-ghost { background: var(--surface); color: var(--accent); border-color: var(--line); }
+  .btn-ghost:hover { border-color: var(--accent); }
+
+  .nav { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); padding: 10px 0; }
+  .nav .wrap { display: flex; gap: 8px; overflow-x: auto; }
+  .nav a {
+    flex-shrink: 0; text-decoration: none; font-size: 14.5px; font-weight: 600;
+    color: var(--ink-2); padding: 8px 14px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--surface);
+  }
+  .nav a:hover { color: var(--accent); border-color: var(--accent); }
+
+  section { padding: 48px 0 8px; }
+  .sec-eyebrow { font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin: 0 0 10px; }
+  h2 { font-family: var(--font-display); font-size: clamp(24px, 3.6vw, 30px); line-height: 1.25; margin: 0 0 14px; text-wrap: balance; }
+  .sec-intro { color: var(--ink-2); max-width: 64ch; }
+  .cite { font-size: 13px; color: var(--ink-3); }
+
+  .callout { background: var(--gold-soft); border-left: 4px solid var(--gold); border-radius: 0 10px 10px 0; padding: 16px 20px; margin: 22px 0; }
+  .callout b { color: var(--gold); }
+  .callout.urgent { background: var(--risk-soft); border-left-color: var(--risk); }
+  .callout.urgent b { color: var(--risk); }
+
+  .calc {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 24px 26px; margin: 24px 0;
+  }
+  .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; margin: 6px 0 16px; }
+  .field label { display: block; font-size: 13.5px; font-weight: 700; color: var(--ink-2); margin-bottom: 5px; }
+  .field input {
+    width: 100%; font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums;
+    font-family: inherit; color: var(--ink);
+    padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px;
+    background: var(--bg);
+  }
+  .field input:focus { border-color: var(--accent); outline: none; }
+  .calc-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+  .total-box { font-size: 16px; color: var(--ink-2); }
+  .total-box b { font-family: var(--font-display); font-size: 34px; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .calc-note { font-size: 13.5px; color: var(--ink-3); margin: 10px 0 0; }
+  .example-chip {
+    display: inline-block; background: var(--accent-soft); color: var(--accent);
+    font-size: 13.5px; font-weight: 600; padding: 4px 12px; border-radius: 999px; margin-bottom: 14px;
+  }
+
+  .tier-head { display: flex; align-items: center; gap: 10px; margin: 26px 0 10px; }
+  .tier-head h3 { margin: 0; font-size: 18px; }
+  .tier-head .cnt { font-size: 13px; font-weight: 700; color: var(--ink-3); background: var(--surface-2); border-radius: 999px; padding: 2px 10px; }
+  .tier-head .bar { width: 5px; height: 22px; border-radius: 3px; }
+  .tier-desc { color: var(--ink-3); font-size: 14px; margin: 0 0 10px; }
+
+  details.mcard {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    margin: 8px 0; overflow: hidden;
+  }
+  details.mcard > summary {
+    list-style: none; cursor: pointer; padding: 14px 18px;
+    display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center;
+  }
+  details.mcard > summary::-webkit-details-marker { display: none; }
+  details.mcard > summary:hover { background: var(--surface-2); }
+  .m-name { font-weight: 700; font-size: 16.5px; flex: 1 1 260px; }
+  .m-school { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); display: block; }
+  .m-cut { font-size: 14.5px; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .m-cut b { color: var(--ink); }
+  .m-diff { font-size: 13.5px; font-weight: 700; padding: 2px 10px; border-radius: 999px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .m-diff.pos { background: var(--safe-soft); color: var(--safe); }
+  .m-diff.neg { background: var(--risk-soft); color: var(--risk); }
+  .m-ai { font-size: 12.5px; font-weight: 700; padding: 2px 10px; border-radius: 999px; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+  .m-ai .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .m-ai.hi { background: var(--safe-soft); } .m-ai.hi .dot { background: var(--safe); }
+  .m-ai.mid { background: var(--accent-soft); } .m-ai.mid .dot { background: var(--accent); }
+  .m-ai.lo { background: var(--gold-soft); } .m-ai.lo .dot { background: var(--gold); }
+  .m-body { border-top: 1px solid var(--line); padding: 14px 18px; font-size: 15.5px; color: var(--ink-2); }
+  .m-body p { margin: 0 0 8px; }
+  .m-body b { color: var(--ink); }
+  details.outgroup { margin-top: 22px; }
+  details.outgroup > summary { cursor: pointer; font-weight: 700; color: var(--ink-2); padding: 10px 0; list-style: none; }
+  details.outgroup > summary::-webkit-details-marker { display: none; }
+  details.outgroup > summary::before { content: "\25B8 "; color: var(--accent); }
+  details.outgroup[open] > summary::before { content: "\25BE "; }
+  #ladderTip { margin-top: 24px; }
+
+  .chart-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px 26px; margin: 24px 0; }
+  .chart-title { font-weight: 700; font-size: 17px; margin: 0 0 4px; }
+  .chart-note { color: var(--ink-3); font-size: 14px; margin: 0 0 20px; }
+  .group-tag { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14.5px; padding: 6px 14px; border-radius: 999px; margin: 14px 0 12px; }
+  .group-tag .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .tag-risk { background: var(--risk-soft); color: var(--ink); } .tag-risk .dot { background: var(--risk); }
+  .tag-safe { background: var(--safe-soft); color: var(--ink); } .tag-safe .dot { background: var(--safe); }
+  .meter { display: grid; grid-template-columns: minmax(150px, 300px) 1fr 52px; gap: 12px; align-items: center; padding: 7px 0; }
+  .meter-name { font-size: 15.5px; }
+  .meter-track { height: 14px; background: var(--surface-2); border-radius: 7px; overflow: hidden; }
+  .meter-fill { height: 100%; width: 0; border-radius: 0 7px 7px 0; transition: width .9s cubic-bezier(.2,.7,.3,1); }
+  .meter-fill.risk { background: var(--risk); }
+  .meter-fill.safe { background: var(--safe); }
+  .meter-val { font-weight: 700; font-size: 15px; text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+  .chart-legendnote { color: var(--ink-3); font-size: 13.5px; margin-top: 16px; border-top: 1px dashed var(--line); padding-top: 12px; }
+  @media (max-width: 560px) {
+    .meter { grid-template-columns: 1fr 60px; }
+    .meter-name { grid-column: 1 / -1; padding-bottom: 2px; }
+  }
+
+  .ladder { display: grid; gap: 10px; margin: 22px 0; }
+  .rung { border-radius: 10px; padding: 16px 20px; border: 1px solid var(--line); background: var(--surface); display: grid; gap: 4px; }
+  .rung-1 { border-left: 5px solid var(--gold); }
+  .rung-2 { border-left: 5px solid var(--accent); }
+  .rung-3 { border-left: 5px solid var(--safe); }
+  .rung b { font-size: 16px; }
+  .rung span { color: var(--ink-2); font-size: 15px; }
+  .rules { padding-left: 22px; color: var(--ink-2); margin: 0; }
+  .rules li { margin: 6px 0; }
+  .rules li::marker { color: var(--accent); }
+  .timeline { display: grid; gap: 0; margin: 20px 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
+  .tl-row { display: grid; grid-template-columns: minmax(150px, 220px) 1fr; gap: 12px; padding: 12px 18px; border-top: 1px solid var(--line); font-size: 15.5px; }
+  .tl-row:first-child { border-top: none; }
+  .tl-row b { font-variant-numeric: tabular-nums; color: var(--accent); }
+  .tl-row span { color: var(--ink-2); }
+  @media (max-width: 520px) { .tl-row { grid-template-columns: 1fr; gap: 2px; } }
+
+  .chat {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow); margin: 24px 0; display: flex; flex-direction: column; overflow: hidden;
+  }
+  .chat-head { padding: 14px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 10px; }
+  .chat-head .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--safe); }
+  .chat-head b { font-size: 15.5px; }
+  .chat-head span { font-size: 13px; color: var(--ink-3); }
+  .chat-log { padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; max-height: 440px; overflow-y: auto; }
+  .msg { max-width: 85%; padding: 10px 16px; border-radius: 16px; font-size: 15.5px; line-height: 1.6; }
+  .msg.bot { background: var(--surface-2); border-bottom-left-radius: 4px; align-self: flex-start; }
+  .msg.user { background: var(--accent); color: var(--on-accent); border-bottom-right-radius: 4px; align-self: flex-end; }
+  .msg.bot b { color: var(--accent); }
+  .msg.bot ul { margin: 6px 0 2px; padding-left: 20px; }
+  .msg.bot li { margin: 3px 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 20px 14px; }
+  .chips button {
+    font-size: 13.5px; font-weight: 600; color: var(--accent);
+    background: var(--accent-soft); border: none; border-radius: 999px;
+    padding: 7px 14px; cursor: pointer;
+  }
+  .chips button:hover { background: var(--accent); color: var(--on-accent); }
+  .chat-input { display: flex; gap: 10px; padding: 14px 20px; border-top: 1px solid var(--line); }
+  .chat-input input {
+    flex: 1; font-family: inherit; font-size: 16px; color: var(--ink);
+    padding: 11px 16px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--bg);
+  }
+  .chat-input input:focus { border-color: var(--accent); outline: none; }
+  .chat-input button {
+    font-size: 15.5px; font-weight: 700; color: var(--on-accent); background: var(--accent);
+    border: none; border-radius: 999px; padding: 11px 22px; cursor: pointer;
+  }
+  .chat-input button:hover { background: var(--accent-strong); }
+
+  .years { display: grid; gap: 12px; margin-top: 22px; }
+  details.year { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  details.year > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 16px; padding: 16px 20px; }
+  details.year > summary::-webkit-details-marker { display: none; }
+  details.year > summary:hover { background: var(--surface-2); }
+  .year-badge {
+    flex-shrink: 0; width: 58px; height: 58px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent);
+    font-family: var(--font-display); font-weight: 700;
+    display: grid; place-items: center; text-align: center; line-height: 1.05; font-size: 13px;
+  }
+  .year-badge b { font-size: 21px; display: block; }
+  .year-title { flex: 1; }
+  .year-title b { font-size: 17.5px; display: block; }
+  .year-title span { color: var(--ink-2); font-size: 14.5px; }
+  .year-open { color: var(--accent); font-size: 13.5px; font-weight: 700; white-space: nowrap; }
+  details.year[open] .year-open { visibility: hidden; }
+  .year-body { border-top: 1px solid var(--line); padding: 16px 20px; }
+  .year-body ul { margin: 0; padding-left: 22px; color: var(--ink-2); }
+  .year-body li { margin: 6px 0; }
+  .year-body li::marker { color: var(--accent); }
+  .year-body li b { color: var(--ink); }
+
+  details.faq { border-bottom: 1px solid var(--line); padding: 4px 0; }
+  details.faq > summary { list-style: none; cursor: pointer; font-weight: 700; font-size: 17px; padding: 14px 30px 14px 0; position: relative; }
+  details.faq > summary::-webkit-details-marker { display: none; }
+  details.faq > summary::before { content: "\FF0B"; position: absolute; right: 4px; color: var(--accent); font-weight: 400; }
+  details.faq[open] > summary::before { content: "\FF0D"; }
+  details.faq > p { color: var(--ink-2); margin: 0 0 16px; max-width: 66ch; }
+
+  .letter { background: var(--accent-soft); border-radius: var(--radius); padding: 28px 30px; margin: 40px 0 24px; }
+  .letter h3 { font-family: var(--font-display); font-size: 22px; margin: 0 0 10px; }
+  .letter p { color: var(--ink-2); max-width: 64ch; }
+  .letter p:last-child { margin-bottom: 0; }
+  footer { padding: 8px 0 56px; color: var(--ink-3); font-size: 13.5px; }
+  footer p { max-width: 72ch; margin-bottom: .5em; }
+
+  .print-bar {
+    display: flex; gap: 10px; justify-content: flex-end; padding: 12px 0;
+  }
+  .print-bar button {
+    font-size: 14px; font-weight: 600; color: var(--accent);
+    background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+    padding: 8px 18px; cursor: pointer;
+  }
+  .print-bar button:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+  @media print {
+    .nav, .chat, .hero-links, .print-bar, #analyzeBtn, .chips, .chat-input, .calc { display: none !important; }
+    body { font-size: 12px; color: #000; background: #fff; }
+    .hero { padding: 20px 0 12px; border-bottom: 2px solid #000; background: none; }
+    h1 { font-size: 24px; }
+    section { padding: 18px 0 4px; }
+    details.mcard, details.year, details.faq, details.outgroup { display: block; }
+    details.mcard[open] > .m-body, details.year[open] > .year-body, details.faq > p { display: block; }
+    .meter-fill { width: var(--pw) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .chart-card, .callout, .rung, .letter { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    a { color: #000; text-decoration: underline; }
+    a[href]::after { content: " (" attr(href) ")"; font-size: 10px; color: #555; }
+    a[href^="#"]::after { content: ""; }
+    .wrap { max-width: 100%; padding: 0 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="eyebrow">La b&agrave;n chọn ng&agrave;nh thời AI &middot; M&ugrave;a tuyển sinh 2026</p>
+    <h1>K&iacute;nh ch&agrave;o qu&yacute; phụ huynh v&agrave; c&aacute;c bạn th&iacute; sinh!</h1>
+    <p class="lead">C&ocirc;ng cụ n&agrave;y gi&uacute;p trả lời c&acirc;u hỏi m&agrave; h&agrave;ng trăm ngh&igrave;n gia đ&igrave;nh đang trăn trở: <em>chọn ng&agrave;nh n&agrave;o ở Học viện T&agrave;i ch&iacute;nh v&agrave; ĐH Thương mại để 4 năm nữa kh&ocirc;ng bị AI lấy mất việc?</em> To&agrave;n bộ ph&acirc;n t&iacute;ch dựa tr&ecirc;n <strong>điểm chuẩn thực tế 2024&ndash;2025</strong> của hai trường v&agrave; c&aacute;c nghi&ecirc;n cứu quốc tế về việc l&agrave;m &mdash; nhập điểm của bạn b&ecirc;n dưới để nhận ph&acirc;n t&iacute;ch ri&ecirc;ng.</p>
+    <div class="hero-links">
+      <a class="btn btn-primary" href="#tinhdiem">Nhập điểm &mdash; ph&acirc;n t&iacute;ch ngay</a>
+      <a class="btn btn-ghost" href="#hoidap">Hỏi đ&aacute;p với trợ l&yacute;</a>
+      <a class="btn btn-ghost" href="bao-cao.html">Xem b&aacute;o c&aacute;o &amp; nguồn số liệu</a>
+    </div>
+  </div>
+</div>
+
+<nav class="nav" aria-label="Mục lục">
+  <div class="wrap">
+    <a href="#tinhdiem">T&iacute;nh điểm &amp; ph&acirc;n t&iacute;ch</a>
+    <a href="#ai">Nỗi lo về AI</a>
+    <a href="#nguyenvong">Chiến thuật 15 nguyện vọng</a>
+    <a href="#hoidap">Hỏi đ&aacute;p</a>
+    <a href="#lotrinh">Lộ tr&igrave;nh 4 năm</a>
+    <a href="#faq">C&acirc;u hỏi thường gặp</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <div class="print-bar">
+    <button onclick="window.print()" type="button">&#128438; In / Lưu PDF</button>
+  </div>
+
+  <section id="tinhdiem">
+    <p class="sec-eyebrow">Bước 1 &middot; C&aacute; nh&acirc;n ho&aacute;</p>
+    <h2>Nhập điểm 3 m&ocirc;n &mdash; nhận ph&acirc;n t&iacute;ch cơ hội</h2>
+    <p class="sec-intro">Điểm mẫu b&ecirc;n dưới l&agrave; một trường hợp thật của m&ugrave;a thi 2026 (khối D01). Qu&yacute; phụ huynh v&agrave; c&aacute;c bạn chỉ cần thay bằng điểm của m&igrave;nh rồi bấm <strong>Ph&acirc;n t&iacute;ch</strong>.</p>
+
+    <div class="calc">
+      <span class="example-chip">V&iacute; dụ đang d&ugrave;ng: D01 &mdash; To&aacute;n 7.5 &middot; Văn 9.25 &middot; Tiếng Anh 9.0 = 25.75</span>
+      <div class="calc-grid">
+        <div class="field"><label for="s1">M&ocirc;n 1 (VD: To&aacute;n)</label><input id="s1" type="number" min="0" max="10" step="0.05" value="7.5" inputmode="decimal"></div>
+        <div class="field"><label for="s2">M&ocirc;n 2 (VD: Văn)</label><input id="s2" type="number" min="0" max="10" step="0.05" value="9.25" inputmode="decimal"></div>
+        <div class="field"><label for="s3">M&ocirc;n 3 (VD: Ngoại ngữ)</label><input id="s3" type="number" min="0" max="10" step="0.05" value="9" inputmode="decimal"></div>
+        <div class="field"><label for="sp">Điểm ưu ti&ecirc;n (nếu c&oacute;)</label><input id="sp" type="number" min="0" max="2.75" step="0.25" value="0" inputmode="decimal"></div>
+      </div>
+      <div class="calc-row">
+        <div class="total-box">Tổng điểm x&eacute;t tuyển: <b id="totalOut">25.75</b></div>
+        <button class="btn btn-primary" id="analyzeBtn" type="button">Ph&acirc;n t&iacute;ch cơ hội</button>
+      </div>
+      <p class="calc-note" id="prNote">Lưu &yacute;: theo quy chế, th&iacute; sinh đạt từ 22.5 điểm trở l&ecirc;n sẽ được t&iacute;nh điểm ưu ti&ecirc;n giảm dần theo c&ocirc;ng thức của Bộ GD&amp;ĐT &mdash; c&ocirc;ng cụ đ&atilde; tự &aacute;p dụng.</p>
+    </div>
+
+    <div id="results" hidden>
+      <p class="sec-intro" id="resultSummary"></p>
+      <div id="tiersBox"></div>
+      <div class="callout" id="ladderTip"></div>
+      <p class="cite">Điểm chuẩn 2025 c&ocirc;ng bố ng&agrave;y 22/8/2025 (nguồn: Cổng TTĐT Ch&iacute;nh phủ, VnExpress &mdash; xem <a href="bao-cao.html">b&aacute;o c&aacute;o k&egrave;m nguồn</a>). Ch&ecirc;nh lệch t&iacute;nh tr&ecirc;n mặt bằng 2025, chỉ để tham khảo v&igrave; điểm chuẩn thay đổi theo từng năm.</p>
+    </div>
+  </section>
+
+  <section id="ai">
+    <p class="sec-eyebrow">Bước 2 &middot; Hiểu đ&uacute;ng nỗi lo</p>
+    <h2>AI thay được việc g&igrave; &mdash; v&agrave; kh&ocirc;ng thay được việc g&igrave;?</h2>
+    <p class="sec-intro">Theo b&aacute;o c&aacute;o Tương lai Việc l&agrave;m 2025 của Diễn đ&agrave;n Kinh tế Thế giới (WEF), đến năm 2030 thế giới sẽ c&oacute; <strong>170 triệu việc l&agrave;m mới</strong> v&agrave; <strong>92 triệu việc l&agrave;m bị thay thế</strong> &mdash; tức l&agrave; AI kh&ocirc;ng xo&aacute; ng&agrave;nh, AI <strong>x&aacute;o trộn c&aacute;c tầng c&ocirc;ng việc b&ecirc;n trong ng&agrave;nh</strong>.</p>
+
+    <div class="callout">
+      <b>Quy tắc v&agrave;ng:</b> AI l&agrave;m rất giỏi những việc <strong>lặp đi lặp lại theo mẫu c&oacute; sẵn</strong> (nhập số liệu, soạn giấy tờ, trả lời theo kịch bản). AI l&agrave;m rất k&eacute;m những việc cần <strong>ph&aacute;n đo&aacute;n, giao tiếp với con người v&agrave; chịu tr&aacute;ch nhiệm</strong> về quyết định.
+    </div>
+
+    <div class="chart-card">
+      <p class="chart-title">Mức độ rủi ro bị thay thế &mdash; theo nh&oacute;m nghề khối kinh tế</p>
+      <p class="chart-note">Nh&oacute;m &ldquo;dễ bị thay&rdquo; lấy từ danh s&aacute;ch nghề suy giảm nhanh nhất của WEF 2025 (nhập liệu, giao dịch vi&ecirc;n ng&acirc;n h&agrave;ng, thu ng&acirc;n, trợ l&yacute; h&agrave;nh ch&iacute;nh); nh&oacute;m &ldquo;kh&oacute; bị thay&rdquo; thuộc c&aacute;c vai tr&ograve; ph&acirc;n t&iacute;ch &ndash; vận h&agrave;nh &ndash; chiến lược m&agrave; WEF xếp v&agrave;o nh&oacute;m tăng trưởng. Con số % l&agrave; ước lượng xu hướng để so s&aacute;nh, kh&ocirc;ng phải dự b&aacute;o ch&iacute;nh x&aacute;c.</p>
+
+      <div class="group-tag tag-risk"><span class="dot"></span>Nh&oacute;m việc DỄ bị AI thay thế</div>
+      <div class="meter"><span class="meter-name">Kế to&aacute;n nhập liệu, ghi sổ thủ c&ocirc;ng</span><div class="meter-track"><div class="meter-fill risk" data-w="85" style="--pw:85%"></div></div><span class="meter-val">85%</span></div>
+      <div class="meter"><span class="meter-name">Nh&acirc;n vi&ecirc;n xử l&yacute; chứng từ, giấy tờ</span><div class="meter-track"><div class="meter-fill risk" data-w="80" style="--pw:80%"></div></div><span class="meter-val">80%</span></div>
+      <div class="meter"><span class="meter-name">Giao dịch vi&ecirc;n quầy (nghiệp vụ đơn giản)</span><div class="meter-track"><div class="meter-fill risk" data-w="75" style="--pw:75%"></div></div><span class="meter-val">75%</span></div>
+      <div class="meter"><span class="meter-name">B&aacute;n h&agrave;ng qua điện thoại theo kịch bản</span><div class="meter-track"><div class="meter-fill risk" data-w="70" style="--pw:70%"></div></div><span class="meter-val">70%</span></div>
+
+      <div class="group-tag tag-safe"><span class="dot"></span>Nh&oacute;m việc AI KH&Oacute; thay thế &mdash; c&agrave;ng c&oacute; AI c&agrave;ng cần người giỏi</div>
+      <div class="meter"><span class="meter-name">Kiểm to&aacute;n vi&ecirc;n (x&eacute;t đo&aacute;n, k&yacute; b&aacute;o c&aacute;o)</span><div class="meter-track"><div class="meter-fill safe" data-w="20" style="--pw:20%"></div></div><span class="meter-val">20%</span></div>
+      <div class="meter"><span class="meter-name">Chuy&ecirc;n vi&ecirc;n ph&acirc;n t&iacute;ch t&agrave;i ch&iacute;nh &amp; quản trị rủi ro</span><div class="meter-track"><div class="meter-fill safe" data-w="25" style="--pw:25%"></div></div><span class="meter-val">25%</span></div>
+      <div class="meter"><span class="meter-name">Chuy&ecirc;n gia marketing thương hiệu &amp; trải nghiệm</span><div class="meter-track"><div class="meter-fill safe" data-w="25" style="--pw:25%"></div></div><span class="meter-val">25%</span></div>
+      <div class="meter"><span class="meter-name">Người điều h&agrave;nh chuỗi cung ứng, logistics</span><div class="meter-track"><div class="meter-fill safe" data-w="30" style="--pw:30%"></div></div><span class="meter-val">30%</span></div>
+
+      <p class="chart-legendnote">Đ&aacute;ng ch&uacute; &yacute;: <strong>&ldquo;kế to&aacute;n nhập liệu&rdquo; v&agrave; &ldquo;kiểm to&aacute;n vi&ecirc;n&rdquo; c&ugrave;ng xuất ph&aacute;t từ một ng&agrave;nh học</strong>. B&iacute; quyết kh&ocirc;ng phải l&agrave; n&eacute; ng&agrave;nh, m&agrave; l&agrave; học l&ecirc;n <strong>tầng c&ocirc;ng việc cao hơn</strong> trong ch&iacute;nh ng&agrave;nh đ&oacute;. Ri&ecirc;ng logistics, Việt Nam được dự b&aacute;o thiếu khoảng <strong>200.000 nh&acirc;n sự đến năm 2030</strong> (Hiệp hội VLA) &mdash; c&agrave;ng tự động ho&aacute; c&agrave;ng kh&aacute;t người biết vận h&agrave;nh.</p>
+    </div>
+  </section>
+
+  <section id="nguyenvong">
+    <p class="sec-eyebrow">Bước 3 &middot; Chiến thuật đăng k&yacute;</p>
+    <h2>Năm 2026 chỉ c&ograve;n tối đa 15 nguyện vọng &mdash; xếp theo &ldquo;bậc thang 3 tầng&rdquo;</h2>
+
+    <div class="callout urgent" id="deadlineBox">
+      <b>Mốc thời gian quan trọng:</b> hệ thống của Bộ GD&amp;ĐT nhận đăng k&yacute;/điều chỉnh nguyện vọng <strong>từ 02/7 đến 17h00 ng&agrave;y 14/7/2026</strong>. <span id="countdown"></span>
+    </div>
+
+    <p class="sec-intro">Kh&aacute;c c&aacute;c năm trước (kh&ocirc;ng giới hạn), năm 2026 mỗi th&iacute; sinh chỉ được đăng k&yacute; <strong>tối đa 15 nguyện vọng</strong> &mdash; nhưng trong thời gian hệ thống mở được sửa đổi kh&ocirc;ng giới hạn số lần. Hệ thống x&eacute;t từ nguyện vọng 1 trở xuống v&agrave; mỗi th&iacute; sinh <strong>chỉ tr&uacute;ng một nguyện vọng cao nhất đủ điểm</strong>; nguyện vọng xếp dưới kh&ocirc;ng hề bị thiệt so với người đặt ng&agrave;nh đ&oacute; l&ecirc;n đầu.</p>
+
+    <div class="ladder">
+      <div class="rung rung-1"><b>Tầng 1 &mdash; Ước mơ (khoảng 3&ndash;4 nguyện vọng)</b><span>C&aacute;c ng&agrave;nh c&oacute; điểm chuẩn 2025 cao hơn điểm của bạn tới ~0.75 điểm. Đỗ th&igrave; tuyệt vời, trượt cũng kh&ocirc;ng mất g&igrave;.</span></div>
+      <div class="rung rung-2"><b>Tầng 2 &mdash; Vừa tầm (khoảng 6&ndash;7 nguyện vọng)</b><span>C&aacute;c ng&agrave;nh bạn vượt chuẩn 2025 từ 0 đến ~0.75 điểm &mdash; v&ugrave;ng c&oacute; x&aacute;c suất đỗ cao nhất, dồn nhiều nguyện vọng nhất v&agrave;o đ&acirc;y.</span></div>
+      <div class="rung rung-3"><b>Tầng 3 &mdash; An to&agrave;n (khoảng 3&ndash;4 nguyện vọng)</b><span>C&aacute;c ng&agrave;nh bạn vượt chuẩn từ 0.75 điểm trở l&ecirc;n &mdash; lưới đỡ để cả nh&agrave; y&ecirc;n t&acirc;m.</span></div>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-row"><b>02/7 &rarr; 17h 14/7/2026</b><span>Đăng k&yacute;, điều chỉnh nguyện vọng (kh&ocirc;ng giới hạn số lần sửa)</span></div>
+      <div class="tl-row"><b>15/7 &rarr; 17h 21/7/2026</b><span>Nộp lệ ph&iacute; x&eacute;t tuyển trực tuyến</span></div>
+      <div class="tl-row"><b>04/8 &rarr; 10/8/2026</b><span>Hệ thống lọc ảo, xử l&yacute; nguyện vọng</span></div>
+      <div class="tl-row"><b>Trước 17h 13/8/2026</b><span>C&ocirc;ng bố điểm chuẩn v&agrave; kết quả tr&uacute;ng tuyển đợt 1</span></div>
+    </div>
+
+    <ul class="rules">
+      <li>Xếp theo đ&uacute;ng thứ tự <strong>m&igrave;nh th&iacute;ch</strong>, kh&ocirc;ng xếp theo điểm chuẩn cao thấp.</li>
+      <li>Kiểm tra kỹ <strong>m&atilde; ng&agrave;nh, tổ hợp x&eacute;t tuyển</strong> tr&ecirc;n đề &aacute;n tuyển sinh ch&iacute;nh thức của từng trường trước khi bấm nộp.</li>
+      <li>Đừng d&ugrave;ng cả 15 nguyện vọng cho một trường &mdash; chia đều hai trường để tăng độ phủ.</li>
+    </ul>
+  </section>
+
+  <section id="hoidap">
+    <p class="sec-eyebrow">Bước 4 &middot; Hỏi g&igrave; đ&aacute;p nấy</p>
+    <h2>Trợ l&yacute; hỏi đ&aacute;p &mdash; trả lời từ bộ dữ liệu đ&atilde; kiểm chứng</h2>
+    <p class="sec-intro">Trợ l&yacute; hoạt động ho&agrave;n to&agrave;n tr&ecirc;n m&aacute;y của bạn (kh&ocirc;ng cần mạng, kh&ocirc;ng thu thập th&ocirc;ng tin), trả lời dựa tr&ecirc;n: bảng điểm chuẩn 2024&ndash;2025 của 39 chương tr&igrave;nh ở hai trường, quy chế tuyển sinh 2026 v&agrave; b&aacute;o c&aacute;o WEF về việc l&agrave;m. Bấm c&acirc;u hỏi gợi &yacute; hoặc tự g&otilde;.</p>
+
+    <div class="chat">
+      <div class="chat-head"><span class="dot"></span><b>Trợ l&yacute; chọn ng&agrave;nh</b><span>&middot; dữ liệu cập nhật 08/7/2026</span></div>
+      <div class="chat-log" id="chatLog"></div>
+      <div class="chips" id="chipRow"></div>
+      <div class="chat-input">
+        <input id="chatInput" type="text" placeholder="VD: Điểm chuẩn Marketing Thương mại l&agrave; bao nhi&ecirc;u?" aria-label="C&acirc;u hỏi của bạn">
+        <button id="chatSend" type="button">Gửi</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="lotrinh">
+    <p class="sec-eyebrow">Bước 5 &middot; Sau khi đỗ</p>
+    <h2>Lộ tr&igrave;nh 4 năm: trở th&agrave;nh người &ldquo;cộng sinh&rdquo; với AI</h2>
+    <p class="sec-intro">Kỹ năng được doanh nghiệp săn đ&oacute;n nhất theo WEF 2025 l&agrave; <strong>tư duy ph&acirc;n t&iacute;ch</strong> v&agrave; <strong>AI &amp; dữ liệu lớn</strong>. Mục ti&ecirc;u của 4 năm đại học kh&ocirc;ng phải l&agrave; n&eacute; AI, m&agrave; l&agrave; ra trường ở vị thế <strong>người d&ugrave;ng AI giỏi nhất ph&ograve;ng</strong>. C&aacute;c việc dưới đ&acirc;y gần như kh&ocirc;ng tốn tiền &mdash; chỉ cần đều đặn.</p>
+
+    <div class="years">
+      <details class="year">
+        <summary>
+          <span class="year-badge">Năm<b>1</b></span>
+          <span class="year-title"><b>X&acirc;y m&oacute;ng</b><span>Tiếng Anh v&agrave; th&oacute;i quen d&ugrave;ng AI l&agrave;m gia sư</span></span>
+          <span class="year-open">Xem chi tiết</span>
+        </summary>
+        <div class="year-body">
+          <ul>
+            <li><b>Tiếng Anh l&agrave; ưu ti&ecirc;n số một</b> &mdash; đặt mục ti&ecirc;u chứng chỉ (khoảng IELTS 6.0 trở l&ecirc;n) trước năm 3. Người giỏi ngoại ngữ lu&ocirc;n đứng tr&ecirc;n AI dịch thuật.</li>
+            <li>Tập d&ugrave;ng AI (ChatGPT v&agrave; c&aacute;c c&ocirc;ng cụ tương tự) như <b>gia sư ri&ecirc;ng</b>: nhờ giải th&iacute;ch lại b&agrave;i giảng kh&oacute;, kiểm tra b&agrave;i tập &mdash; kh&ocirc;ng phải để l&agrave;m hộ.</li>
+            <li>Tham gia một c&acirc;u lạc bộ để r&egrave;n <b>n&oacute;i trước đ&aacute;m đ&ocirc;ng</b> &mdash; kỹ năng AI kh&ocirc;ng bao giờ thay được.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="year">
+        <summary>
+          <span class="year-badge">Năm<b>2</b></span>
+          <span class="year-title"><b>Kỹ năng số</b><span>Excel, dữ liệu v&agrave; c&aacute;ch &ldquo;ra lệnh&rdquo; cho AI</span></span>
+          <span class="year-open">Xem chi tiết</span>
+        </summary>
+        <div class="year-body">
+          <ul>
+            <li>Th&agrave;nh thạo <b>Excel</b> v&agrave; l&agrave;m quen một c&ocirc;ng cụ ph&acirc;n t&iacute;ch dữ liệu (như Power BI) &mdash; ng&ocirc;n ngữ chung của mọi nghề kinh tế.</li>
+            <li>Học c&aacute;ch giao việc cho AI một c&aacute;ch kh&ocirc;n ngoan: đưa y&ecirc;u cầu r&otilde;, <b>kiểm tra lại kết quả</b>, chịu tr&aacute;ch nhiệm về sản phẩm cuối.</li>
+            <li>Đi l&agrave;m th&ecirc;m một c&ocirc;ng việc <b>c&oacute; tiếp x&uacute;c kh&aacute;ch h&agrave;ng</b> &mdash; b&aacute;n h&agrave;ng, trợ giảng, lễ t&acirc;n &mdash; để luyện giao tiếp thật.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="year">
+        <summary>
+          <span class="year-badge">Năm<b>3</b></span>
+          <span class="year-title"><b>Va chạm thực tế</b><span>Thực tập sớm v&agrave; bắt đầu chứng chỉ nghề</span></span>
+          <span class="year-open">Xem chi tiết</span>
+        </summary>
+        <div class="year-body">
+          <ul>
+            <li><b>Thực tập ngay từ năm 3</b>, đừng đợi năm cuối &mdash; kinh nghiệm thật l&agrave; thứ nh&agrave; tuyển dụng nh&igrave;n đầu ti&ecirc;n.</li>
+            <li>Bắt đầu chứng chỉ nghề theo ng&agrave;nh: <b>ACCA/ICAEW</b> cho kiểm to&aacute;n &ndash; kế to&aacute;n, <b>CFA</b> cho t&agrave;i ch&iacute;nh. Chứng chỉ gắn với tr&aacute;ch nhiệm nghề nghiệp l&agrave; thứ AI kh&ocirc;ng thi hộ được.</li>
+            <li>L&agrave;m một dự &aacute;n thật c&oacute; d&ugrave;ng AI (ph&acirc;n t&iacute;ch số liệu cho c&acirc;u lạc bộ, chạy nội dung cho một cửa h&agrave;ng) để c&oacute; chuyện kể khi phỏng vấn.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="year">
+        <summary>
+          <span class="year-badge">Năm<b>4</b></span>
+          <span class="year-title"><b>Về đ&iacute;ch</b><span>Ra trường với 1&ndash;2 năm kinh nghiệm trong tay</span></span>
+          <span class="year-open">Xem chi tiết</span>
+        </summary>
+        <div class="year-body">
+          <ul>
+            <li>Đi l&agrave;m <b>b&aacute;n thời gian đ&uacute;ng ng&agrave;nh</b> song song với học kỳ cuối.</li>
+            <li>Chuẩn bị hồ sơ xin việc chỉn chu, tạo trang <b>LinkedIn</b> &mdash; nhiều nh&agrave; tuyển dụng t&igrave;m người ở đ&oacute;.</li>
+            <li>Chọn kho&aacute; luận c&oacute; <b>ứng dụng AI v&agrave;o nghiệp vụ</b> &mdash; vừa học vừa tạo bằng chứng năng lực.</li>
+            <li>Kết quả: ra trường kh&ocirc;ng phải &ldquo;sinh vi&ecirc;n mới&rdquo; m&agrave; l&agrave; người đ&atilde; c&oacute; 1&ndash;2 năm va chạm &mdash; nh&oacute;m &iacute;t bị AI đe doạ nhất.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="faq">
+    <p class="sec-eyebrow">Phần cuối &middot; Ba c&acirc;u hỏi phổ biến nhất</p>
+    <h2>Phụ huynh v&agrave; th&iacute; sinh hay hỏi</h2>
+
+    <details class="faq">
+      <summary>AI c&oacute; l&agrave;m ng&agrave;nh t&agrave;i ch&iacute;nh &ndash; kế to&aacute;n biến mất kh&ocirc;ng?</summary>
+      <p>Kh&ocirc;ng. WEF 2025 xếp &ldquo;nh&acirc;n vi&ecirc;n nhập liệu, giao dịch vi&ecirc;n ng&acirc;n h&agrave;ng, kế to&aacute;n ghi sổ&rdquo; v&agrave;o nh&oacute;m suy giảm nhanh nhất, nhưng đồng thời xếp &ldquo;chuy&ecirc;n gia dữ liệu lớn, kỹ sư fintech, ph&acirc;n t&iacute;ch&rdquo; v&agrave;o nh&oacute;m tăng trưởng nhanh nhất &mdash; tức l&agrave; ng&agrave;nh kh&ocirc;ng biến mất m&agrave; <strong>dịch chuyển l&ecirc;n tầng cao hơn</strong>. Người bị thay kh&ocirc;ng phải l&agrave; người học t&agrave;i ch&iacute;nh, m&agrave; l&agrave; người kh&ocirc;ng chịu học th&ecirc;m kỹ năng mới.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Điểm chuẩn 2026 chưa c&ocirc;ng bố, dựa v&agrave;o đ&acirc;u để đăng k&yacute;?</summary>
+      <p>Kh&ocirc;ng ai biết chắc điểm chuẩn 2026 trước ng&agrave;y 13/8 &mdash; kể cả c&aacute;c trường. Nhưng dữ liệu 2024&ndash;2025 cho thấy quy luật: điểm chuẩn dao động 0.5&ndash;1.5 điểm giữa c&aacute;c năm (HVTC giảm ~1 điểm năm 2025, nh&oacute;m hot của TMU lại tăng). V&igrave; vậy chiến thuật đ&uacute;ng l&agrave; <strong>bậc thang 3 tầng trong 15 nguyện vọng</strong> &mdash; d&ugrave; chuẩn tăng hay giảm, bạn vẫn rơi v&agrave;o một tầng c&oacute; chỗ tốt.</p>
+    </details>
+
+    <details class="faq">
+      <summary>N&ecirc;n chọn trường trước hay chọn ng&agrave;nh trước?</summary>
+      <p>Chọn <strong>ng&agrave;nh trước, trường sau</strong>. Cả hai trường đều l&agrave; trường kinh tế uy t&iacute;n l&acirc;u năm, doanh nghiệp kh&ocirc;ng ph&acirc;n biệt nhiều &mdash; nhưng l&agrave;m việc tr&aacute;i sở th&iacute;ch suốt mấy chục năm th&igrave; kh&aacute;c biệt rất lớn. C&acirc;u hỏi gợi &yacute;: th&iacute;ch l&agrave;m việc với <em>con số v&agrave; độ ch&iacute;nh x&aacute;c</em> (nghi&ecirc;ng về Học viện T&agrave;i ch&iacute;nh) hay với <em>thị trường, kh&aacute;ch h&agrave;ng, sự s&ocirc;i động</em> (nghi&ecirc;ng về ĐH Thương mại)?</p>
+    </details>
+  </section>
+
+  <div class="letter">
+    <h3>Gửi qu&yacute; phụ huynh v&agrave; c&aacute;c sĩ tử &mdash; đ&ocirc;i lời thay lời kết</h3>
+    <p>Nỗi lo &ldquo;AI cướp việc&rdquo; l&agrave; c&oacute; thật, nhưng dữ liệu cho thấy bức tranh c&acirc;n bằng hơn nhiều: cứ 92 triệu việc mất đi c&oacute; 170 triệu việc mới sinh ra. Thứ quyết định kh&ocirc;ng phải l&agrave; ng&agrave;nh ghi tr&ecirc;n tấm bằng, m&agrave; l&agrave; <strong>tầng c&ocirc;ng việc</strong> người học vươn tới v&agrave; khả năng d&ugrave;ng AI như c&ocirc;ng cụ.</p>
+    <p>Điều qu&yacute; nhất gia đ&igrave;nh c&oacute; thể l&agrave;m l&uacute;c n&agrave;y kh&ocirc;ng phải l&agrave; t&igrave;m một ng&agrave;nh &ldquo;tuyệt đối an to&agrave;n&rdquo; (kh&ocirc;ng tồn tại), m&agrave; l&agrave; c&ugrave;ng con chọn ng&agrave;nh con thực sự th&iacute;ch trong v&ugrave;ng điểm của m&igrave;nh &mdash; v&igrave; chỉ người học ng&agrave;nh m&igrave;nh th&iacute;ch mới đủ bền bỉ đi hết lộ tr&igrave;nh 4 năm. Ch&uacute;c mọi gia đ&igrave;nh một m&ugrave;a nguyện vọng nhẹ nh&otilde;m!</p>
+  </div>
+
+  <footer>
+    <p><strong>Nguồn số liệu:</strong> điểm chuẩn 2025 c&ocirc;ng bố ng&agrave;y 22/8/2025 (Cổng TTĐT Ch&iacute;nh phủ, VnExpress, Tuyensinh247); quy chế v&agrave; lịch tuyển sinh 2026 (Bộ GD&amp;ĐT qua Cổng TTĐT Ch&iacute;nh phủ); t&aacute;c động AI đến việc l&agrave;m (WEF Future of Jobs Report 2025); nh&acirc;n lực logistics (Hiệp hội VLA). Danh mục nguồn đầy đủ trong <a href="bao-cao.html">b&aacute;o c&aacute;o nghi&ecirc;n cứu k&egrave;m theo</a>.</p>
+    <p>Điểm chuẩn 2026 c&ocirc;ng bố trước 17h ng&agrave;y 13/8/2026 &mdash; mọi đối chiếu trong c&ocirc;ng cụ dựa tr&ecirc;n mặt bằng 2024&ndash;2025 v&agrave; chỉ mang t&iacute;nh tham khảo. Ứng dụng chạy ho&agrave;n to&agrave;n tr&ecirc;n m&aacute;y của bạn, kh&ocirc;ng thu thập th&ocirc;ng tin c&aacute; nh&acirc;n.</p>
+  </footer>
+
+</div>
+
+<script>
+var MAJORS = [
+  {school:"Học viện Tài chính",name:"Kiểm toán",c25:26.60,c24:null,ai:3,note:"Kiểm toán viên ký báo cáo và chịu trách nhiệm pháp lý — AI không được phép ký thay. AI làm phần đối chiếu số liệu, con người giữ phần xét đoán và phát hiện gian lận.",jobs:"Kiểm toán độc lập (Big 4), kiểm toán nội bộ, tư vấn thuế. Nên học ACCA/ICAEW từ năm 2–3."},
+  {school:"Học viện Tài chính",name:"Tài chính – Ngân hàng 2 (Tài chính doanh nghiệp, Phân tích tài chính)",c25:26.31,c24:26.85,ai:3,note:"Quyết định đầu tư, thẩm định dự án cần người chịu trách nhiệm. WEF xếp nhóm phân tích vào các vai trò tăng trưởng nhanh nhất.",jobs:"Phân tích tài chính, thẩm định, quản trị rủi ro tại ngân hàng, chứng khoán, quỹ đầu tư. Hướng chứng chỉ CFA/FRM."},
+  {school:"Học viện Tài chính",name:"Marketing",c25:26.23,c24:null,ai:3,note:"AI viết nội dung nhanh, nhưng chiến lược thương hiệu và thấu hiểu khách hàng Việt vẫn là việc của con người.",jobs:"Chuyên viên thương hiệu, truyền thông, marketing số tại doanh nghiệp và agency."},
+  {school:"Học viện Tài chính",name:"Kinh tế đầu tư",c25:25.56,c24:null,ai:2,note:"Phân tích – thẩm định dự án đầu tư đòi hỏi phán đoán tổng hợp nhiều nguồn thông tin, AI chỉ hỗ trợ.",jobs:"Thẩm định dự án, quản lý đầu tư công và tư, phân tích thị trường."},
+  {school:"Học viện Tài chính",name:"Khoa học dữ liệu trong tài chính",c25:25.52,c24:null,ai:3,note:"Ngành 'đứng về phía AI' — chính là nhóm 'chuyên gia dữ liệu lớn' mà WEF xếp tăng trưởng nhanh nhất đến 2030.",jobs:"Phân tích dữ liệu tài chính, xây mô hình rủi ro, fintech tại ngân hàng và công ty công nghệ tài chính."},
+  {school:"Học viện Tài chính",name:"Tài chính – Ngân hàng 1 (Thuế, Hải quan và nghiệp vụ ngoại thương, Tài chính quốc tế)",c25:25.47,c24:26.38,ai:2,note:"Nghiệp vụ thuế – hải quan gắn với pháp luật và xử lý tình huống thực tế; phần khai báo lặp lại sẽ do máy làm, phần tư vấn và xử lý tranh chấp cần người.",jobs:"Cơ quan thuế, hải quan, bộ phận thuế của doanh nghiệp, tư vấn thuế, xuất nhập khẩu."},
+  {school:"Học viện Tài chính",name:"Kinh tế và quản lý nguồn lực tài chính",c25:25.43,c24:26.13,ai:2,note:"Quản lý – hoạch định nguồn lực là việc ra quyết định có bối cảnh, AI đóng vai trò công cụ phân tích.",jobs:"Chuyên viên kế hoạch – tài chính tại doanh nghiệp, cơ quan quản lý nhà nước."},
+  {school:"Học viện Tài chính",name:"Tài chính – Ngân hàng 3 (Ngân hàng, Đầu tư tài chính)",c25:25.40,c24:null,ai:2,note:"Giao dịch viên cơ bản dễ bị thay (WEF xếp nhóm suy giảm), nhưng tín dụng – đầu tư – quản trị rủi ro thì ngược lại. Chọn chuyên ngành nghiêng về phân tích.",jobs:"Chuyên viên tín dụng, đầu tư tài chính, quản lý tài sản tại ngân hàng và công ty chứng khoán."},
+  {school:"Học viện Tài chính",name:"Kế toán (Kế toán doanh nghiệp, Kế toán công)",c25:25.01,c24:26.45,ai:2,note:"Phần ghi sổ – nhập liệu nằm trong nhóm nghề suy giảm nhanh nhất (WEF). Lối thoát rõ ràng: học lên kiểm toán, kế toán quản trị, ACCA — cùng gốc ngành nhưng tầng cao hơn.",jobs:"Kế toán tổng hợp, kế toán quản trị, hướng phát triển lên kế toán trưởng/kiểm toán."},
+  {school:"Học viện Tài chính",name:"Quản trị doanh nghiệp",c25:24.98,c24:26.22,ai:2,note:"Quản trị là nghề làm việc với con người — điều phối, đàm phán, dẫn dắt đội nhóm; AI hỗ trợ số liệu.",jobs:"Quản trị vận hành, nhân sự, phát triển kinh doanh; khởi nghiệp."},
+  {school:"Học viện Tài chính",name:"Tiếng Anh tài chính – kế toán",c25:24.10,c24:null,ai:1,note:"Dịch thuật thuần tuý chịu sức ép lớn từ AI. Ngành này chỉ phát huy khi ghép với chuyên môn tài chính — cần chủ động học thêm nghiệp vụ và chứng chỉ.",jobs:"Biên – phiên dịch tài chính, trợ lý đối ngoại, làm việc tại doanh nghiệp FDI."},
+  {school:"ĐH Thương mại",name:"Logistics và Quản lý chuỗi cung ứng",c25:27.80,c24:null,ai:3,note:"AI tối ưu tuyến đường, nhưng điều phối kho – cảng – nhà cung cấp khi có sự cố cần người quyết định tại chỗ. Việt Nam thiếu ~200.000 nhân sự logistics đến 2030 (VLA).",jobs:"Điều phối vận hành logistics, quản lý chuỗi cung ứng nhà máy, xuất nhập khẩu, kho vận thương mại điện tử."},
+  {school:"ĐH Thương mại",name:"Thương mại điện tử",c25:27.60,c24:null,ai:3,note:"Nghề vận hành nền kinh tế số — người làm TMĐT dùng AI làm công cụ bán hàng, phân tích khách; càng nhiều AI càng cần người vận hành giỏi.",jobs:"Quản trị sàn TMĐT, vận hành gian hàng, phân tích dữ liệu bán lẻ, khởi nghiệp online."},
+  {school:"ĐH Thương mại",name:"Marketing số",c25:27.50,c24:27.00,ai:3,note:"AI tạo nội dung, con người cầm chiến lược: chọn kênh, đọc dữ liệu, xây thương hiệu. Đây là mảng tuyển dụng sôi động bậc nhất hiện nay.",jobs:"Digital marketing, quảng cáo hiệu suất, phân tích dữ liệu khách hàng, quản trị kênh số."},
+  {school:"ĐH Thương mại",name:"Marketing thương mại",c25:27.30,c24:27.00,ai:3,note:"Thấu hiểu khách hàng, đàm phán kênh phân phối, xây trải nghiệm — những việc AI hỗ trợ chứ không thay được.",jobs:"Quản trị thương hiệu, trade marketing, phát triển thị trường."},
+  {school:"ĐH Thương mại",name:"Kinh doanh quốc tế",c25:26.80,c24:27.00,ai:2,note:"Đàm phán xuyên văn hoá và xử lý hợp đồng quốc tế cần con người; tiếng Anh giỏi là lợi thế lớn nhất ở ngành này.",jobs:"Xuất nhập khẩu, phát triển thị trường quốc tế, làm việc tại công ty đa quốc gia."},
+  {school:"ĐH Thương mại",name:"Kinh tế quốc tế",c25:26.60,c24:null,ai:2,note:"Phân tích chính sách – thị trường quốc tế là việc tổng hợp bối cảnh phức tạp, AI là trợ lý nghiên cứu.",jobs:"Phân tích thị trường, chính sách thương mại, tổ chức quốc tế và doanh nghiệp FDI."},
+  {school:"ĐH Thương mại",name:"Logistics và Xuất nhập khẩu (IPOP)",c25:26.60,c24:null,ai:3,note:"Cùng 'sức đề kháng AI' với hệ chuẩn nhưng cửa vào thấp hơn 1.2 điểm; chương trình nhiều tiếng Anh và thực hành (học phí ~38.5 triệu/năm).",jobs:"Như hệ chuẩn: điều phối logistics, chứng từ xuất nhập khẩu, vận hành chuỗi cung ứng."},
+  {school:"ĐH Thương mại",name:"Kinh doanh quốc tế (IPOP)",c25:26.30,c24:null,ai:2,note:"Phiên bản giàu tiếng Anh của Kinh doanh quốc tế, cửa vào thấp hơn hệ chuẩn 0.5 điểm.",jobs:"Xuất nhập khẩu, thương mại quốc tế, doanh nghiệp FDI."},
+  {school:"ĐH Thương mại",name:"Tài chính – Ngân hàng thương mại",c25:26.10,c24:null,ai:2,note:"Chọn hướng phân tích – tín dụng – rủi ro thay vì nghiệp vụ quầy (nhóm WEF xếp suy giảm).",jobs:"Tín dụng, phân tích tài chính, quản trị rủi ro tại ngân hàng thương mại."},
+  {school:"ĐH Thương mại",name:"Quản trị kinh doanh",c25:25.80,c24:null,ai:2,note:"Nghề của giao tiếp, điều phối và ra quyết định — AI là bảng số liệu, con người là người quyết.",jobs:"Quản trị vận hành, phát triển kinh doanh, quản lý dự án."},
+  {school:"ĐH Thương mại",name:"Kế toán doanh nghiệp",c25:25.80,c24:null,ai:2,note:"Như mọi ngành kế toán: phần ghi sổ sẽ do máy làm — hãy nhắm lên kế toán quản trị, kiểm toán, ACCA ngay từ năm 2.",jobs:"Kế toán tổng hợp, kế toán quản trị, hướng lên kế toán trưởng."},
+  {school:"ĐH Thương mại",name:"Kiểm toán",c25:25.70,c24:null,ai:3,note:"Trách nhiệm pháp lý + xét đoán nghề nghiệp = 'lá chắn AI' chắc nhất khối kinh tế. Cửa vào thấp hơn Kiểm toán HVTC 0.9 điểm.",jobs:"Kiểm toán độc lập, kiểm toán nội bộ, tư vấn. Kết hợp ACCA/ICAEW."},
+  {school:"ĐH Thương mại",name:"Quản trị nhân lực doanh nghiệp",c25:25.60,c24:null,ai:2,note:"Tuyển dụng – gắn kết – xử lý quan hệ lao động là việc giữa người với người; AI lo phần sàng lọc hồ sơ.",jobs:"Tuyển dụng, đào tạo và phát triển, quản trị hiệu suất."},
+  {school:"ĐH Thương mại",name:"Luật kinh tế",c25:25.40,c24:null,ai:3,note:"Tư vấn pháp lý gắn với trách nhiệm hành nghề và tranh tụng — AI tra cứu nhanh nhưng không chịu trách nhiệm thay luật sư.",jobs:"Pháp chế doanh nghiệp, tư vấn luật thương mại, hướng lên luật sư."},
+  {school:"ĐH Thương mại",name:"Quản trị kinh doanh (IPOP)",c25:25.40,c24:null,ai:2,note:"Phiên bản giàu tiếng Anh của Quản trị kinh doanh, cửa vào thấp hơn 0.4 điểm.",jobs:"Quản trị vận hành, phát triển kinh doanh tại môi trường quốc tế."},
+  {school:"ĐH Thương mại",name:"Tài chính – Ngân hàng (IPOP)",c25:25.40,c24:null,ai:2,note:"Cửa vào thấp hơn hệ chuẩn 0.7 điểm, chương trình nhiều tiếng Anh — hợp thí sinh mạnh ngoại ngữ.",jobs:"Tín dụng, phân tích tài chính, ngân hàng số."},
+  {school:"ĐH Thương mại",name:"Tài chính công",c25:25.20,c24:null,ai:2,note:"Gắn với khu vực nhà nước và chính sách — ổn định, ít chịu sóng tự động hoá trực tiếp.",jobs:"Cơ quan tài chính nhà nước, kho bạc, đơn vị sự nghiệp."},
+  {school:"ĐH Thương mại",name:"Quản lý kinh tế",c25:25.10,c24:null,ai:2,note:"Phân tích và quản lý ở tầm chính sách – tổ chức; AI là công cụ xử lý số liệu.",jobs:"Chuyên viên kế hoạch, quản lý dự án, cơ quan quản lý nhà nước."},
+  {school:"ĐH Thương mại",name:"Kinh tế số",c25:25.10,c24:null,ai:3,note:"Học về chính nền kinh tế mà AI đang tạo ra — nhóm ngành 'đứng về phía AI'.",jobs:"Phân tích kinh doanh số, chuyển đổi số doanh nghiệp, vận hành nền tảng."},
+  {school:"ĐH Thương mại",name:"Quản trị khách sạn (IPOP)",c25:25.10,c24:null,ai:2,note:"Dịch vụ – trải nghiệm con người là mảng AI khó chạm nhất; bù lại cần chấp nhận đặc thù giờ giấc ngành dịch vụ.",jobs:"Quản lý khách sạn, khu nghỉ dưỡng, sự kiện; ngành du lịch phục hồi mạnh."},
+  {school:"ĐH Thương mại",name:"Hệ thống thông tin quản lý",c25:24.80,c24:null,ai:3,note:"Người 'bắc cầu' giữa nghiệp vụ kinh tế và hệ thống công nghệ — doanh nghiệp càng dùng AI càng cần vai trò này.",jobs:"Phân tích nghiệp vụ (BA), triển khai phần mềm quản trị, quản trị dữ liệu."},
+  {school:"ĐH Thương mại",name:"Quản trị nhân lực (IPOP)",c25:24.80,c24:null,ai:2,note:"Phiên bản giàu tiếng Anh, cửa vào thấp hơn hệ chuẩn 0.8 điểm.",jobs:"Tuyển dụng, đào tạo, quản trị nhân sự quốc tế."},
+  {school:"ĐH Thương mại",name:"Kinh tế và Quản lý đầu tư (IPOP)",c25:24.70,c24:null,ai:2,note:"Phân tích – quản lý đầu tư với chương trình nhiều tiếng Anh; cửa vào dễ chịu.",jobs:"Thẩm định dự án, quản lý danh mục đầu tư."},
+  {school:"ĐH Thương mại",name:"Luật kinh doanh (IPOP)",c25:24.70,c24:null,ai:3,note:"Cùng logic 'trách nhiệm pháp lý' của Luật kinh tế, cửa vào thấp hơn 0.7 điểm.",jobs:"Pháp chế doanh nghiệp, tư vấn hợp đồng thương mại."},
+  {school:"ĐH Thương mại",name:"Hệ thống thông tin (IPOP)",c25:24.20,c24:null,ai:3,note:"Cửa vào thấp nhất trong nhóm ngành công nghệ – kinh tế của TMU; sức đề kháng AI cao.",jobs:"Phân tích nghiệp vụ, triển khai hệ thống, chuyển đổi số."},
+  {school:"ĐH Thương mại",name:"Kế toán tích hợp ICAEW CFAB (IPOP)",c25:24.00,c24:null,ai:3,note:"Điểm đặc biệt: học kèm chứng chỉ quốc tế ICAEW CFAB ngay trong chương trình — chính là 'tấm khiên AI' mà báo cáo khuyến nghị, với cửa vào chỉ 24.0.",jobs:"Kế toán – kiểm toán theo chuẩn quốc tế, lợi thế lớn khi vào Big 4."},
+  {school:"ĐH Thương mại",name:"Kiểm toán tích hợp ICAEW CFAB (IPOP)",c25:24.00,c24:null,ai:3,note:"Như trên — kiểm toán kèm chứng chỉ quốc tế, cửa vào 24.0. Một trong những lựa chọn 'lời' nhất cho thí sinh 24.5–26 điểm mạnh tiếng Anh.",jobs:"Kiểm toán độc lập theo chuẩn quốc tế, tư vấn tài chính."},
+  {school:"ĐH Thương mại",name:"Quản trị kinh doanh (tiếng Pháp thương mại)",c25:22.50,c24:null,ai:2,note:"Cửa vào thấp nhất TMU 2025; lợi thế ngôn ngữ hiếm (tiếng Pháp) tạo khác biệt trên thị trường lao động.",jobs:"Doanh nghiệp Pháp ngữ, tổ chức quốc tế, thương mại với thị trường châu Phi – châu Âu."}
+];
+
+var AI_LABEL={3:"Đề kháng AI: cao",2:"Đề kháng AI: khá",1:"Đề kháng AI: cần bù đắp"};
+var AI_CLASS={3:"hi",2:"mid",1:"lo"};
+
+function clampNum(v,lo,hi){v=parseFloat(v);if(isNaN(v))return 0;return Math.min(hi,Math.max(lo,v));}
+
+function computeTotal(){
+  var s1=clampNum(document.getElementById("s1").value,0,10);
+  var s2=clampNum(document.getElementById("s2").value,0,10);
+  var s3=clampNum(document.getElementById("s3").value,0,10);
+  var pr=clampNum(document.getElementById("sp").value,0,2.75);
+  var base=s1+s2+s3;
+  var eff=base>=22.5?pr*(30-base)/7.5:pr;
+  return{base:base,pr:pr,eff:eff,total:Math.min(30,base+eff)};
+}
+
+function fmt(n){return(Math.round(n*100)/100).toString().replace(".",",");}
+function fmtDiff(d){var r=Math.round(d*100)/100;return(r>=0?"+":"−")+Math.abs(r).toFixed(2).replace(".",",");}
+
+function tierOf(diff){
+  if(diff>=0.75)return"safe";
+  if(diff>=0)return"good";
+  if(diff>=-0.75)return"dream";
+  if(diff>=-1.5)return"hard";
+  return"out";
+}
+
+var TIER_META={
+  dream:{title:"Tầng ước mơ",desc:"Thiếu dưới 0,75 điểm so với chuẩn 2025 — rất đáng đặt ở các nguyện vọng đầu, vì điểm chuẩn hoàn toàn có thể hạ (HVTC từng hạ ~1 điểm năm 2025).",color:"var(--gold)"},
+  good:{title:"Tầng vừa tầm — xác suất cao nhất",desc:"Vượt chuẩn 2025 từ 0 đến 0,75 điểm. Dồn nhiều nguyện vọng nhất vào tầng này.",color:"var(--accent)"},
+  safe:{title:"Tầng an toàn — lưới đỡ",desc:"Vượt chuẩn 2025 từ 0,75 điểm trở lên. Chọn 3–4 ngành ưng nhất làm nguyện vọng cuối.",color:"var(--safe)"}
+};
+
+function majorCard(m,total){
+  var diff=total-m.c25;
+  var d=document.createElement("details");
+  d.className="mcard";
+  var c24txt=m.c24?" · chuẩn 2024: <b>"+fmt(m.c24)+"</b>":"";
+  d.innerHTML=
+    '<summary>'+
+      '<span class="m-name"><span class="m-school">'+m.school+'</span>'+m.name+'</span>'+
+      '<span class="m-cut">Chuẩn 2025: <b>'+fmt(m.c25)+'</b></span>'+
+      '<span class="m-diff '+(diff>=0?"pos":"neg")+'">'+fmtDiff(diff)+'</span>'+
+      '<span class="m-ai '+AI_CLASS[m.ai]+'"><span class="dot"></span>'+AI_LABEL[m.ai]+'</span>'+
+    '</summary>'+
+    '<div class="m-body">'+
+      '<p><b>Vì sao trước AI:</b> '+m.note+'</p>'+
+      '<p><b>Ra trường làm gì:</b> '+m.jobs+c24txt+'</p>'+
+    '</div>';
+  return d;
+}
+
+function analyze(){
+  var r=computeTotal();
+  document.getElementById("totalOut").textContent=fmt(r.total);
+  var box=document.getElementById("tiersBox");
+  box.innerHTML="";
+  var groups={dream:[],good:[],safe:[],rest:[]};
+  MAJORS.forEach(function(m){
+    var t=tierOf(r.total-m.c25);
+    if(t==="dream"||t==="good"||t==="safe")groups[t].push(m);
+    else groups.rest.push(m);
+  });
+  groups.dream.sort(function(a,b){return b.c25-a.c25;});
+  groups.good.sort(function(a,b){return b.c25-a.c25;});
+  groups.safe.sort(function(a,b){return b.c25-a.c25;});
+  groups.rest.sort(function(a,b){return b.c25-a.c25;});
+
+  ["dream","good","safe"].forEach(function(t){
+    if(!groups[t].length)return;
+    var meta=TIER_META[t];
+    var head=document.createElement("div");
+    head.className="tier-head";
+    head.innerHTML='<span class="bar" style="background:'+meta.color+'"></span><h3>'+meta.title+'</h3><span class="cnt">'+groups[t].length+' lựa chọn</span>';
+    box.appendChild(head);
+    var desc=document.createElement("p");
+    desc.className="tier-desc";
+    desc.textContent=meta.desc;
+    box.appendChild(desc);
+    groups[t].forEach(function(m){box.appendChild(majorCard(m,r.total));});
+  });
+
+  if(groups.rest.length){
+    var og=document.createElement("details");
+    og.className="outgroup";
+    og.innerHTML="<summary>Xem "+groups.rest.length+" chương trình còn lại (cao hơn nhiều hoặc thấp hơn nhiều so với điểm của bạn)</summary>";
+    groups.rest.forEach(function(m){og.appendChild(majorCard(m,r.total));});
+    box.appendChild(og);
+  }
+
+  var nIn=groups.dream.length+groups.good.length+groups.safe.length;
+  var summaryEl=document.getElementById("resultSummary");
+  if(nIn===0){
+    summaryEl.innerHTML="Với tổng điểm <strong>"+fmt(r.total)+"</strong>, chưa có chương trình nào của hai trường nằm trong vùng đối chiếu gần (mặt bằng 2025 từ "+fmt(21)+" đến "+fmt(27.8)+"). Hãy xem nhóm “chương trình còn lại” bên dưới hoặc cân nhắc thêm trường khác.";
+  }else{
+    summaryEl.innerHTML="Với tổng điểm <strong>"+fmt(r.total)+"</strong>"+
+      (r.eff>0?" (đã gồm "+fmt(r.eff)+" điểm ưu tiên sau quy đổi)":"")+
+      ", bạn có <strong>"+nIn+" lựa chọn</strong> trong vùng cân nhắc thực tế ở hai trường: "+
+      "<strong>"+groups.dream.length+"</strong> ước mơ, <strong>"+groups.good.length+"</strong> vừa tầm, <strong>"+groups.safe.length+"</strong> an toàn. Bấm từng ngành để xem “sức đề kháng AI” và nghề nghiệp đầu ra.";
+  }
+
+  var tip=document.getElementById("ladderTip");
+  var pick=function(arr,n){return arr.slice(0,n).map(function(m){return m.name+" ("+(m.school==="ĐH Thương mại"?"TMU":"HVTC")+")";}).join(" · ");};
+  tip.innerHTML="<b>Gợi ý dùng 15 nguyện vọng:</b> khoảng 3–4 từ tầng ước mơ"+
+    (groups.dream.length?" (VD: "+pick(groups.dream,2)+")":"")+
+    ", 6–7 từ tầng vừa tầm"+(groups.good.length?" (VD: "+pick(groups.good,2)+")":"")+
+    ", còn lại từ tầng an toàn"+(groups.safe.length?" (VD: "+pick(groups.safe,2)+")":"")+
+    ". Trong mỗi tầng, xếp theo thứ tự yêu thích thực sự của thí sinh.";
+
+  document.getElementById("results").hidden=false;
+}
+
+document.getElementById("analyzeBtn").addEventListener("click",function(){
+  analyze();
+  document.getElementById("results").scrollIntoView({behavior:"smooth",block:"start"});
+});
+["s1","s2","s3","sp"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",function(){
+    document.getElementById("totalOut").textContent=fmt(computeTotal().total);
+  });
+});
+
+(function(){
+  var deadline=new Date(2026,6,14,17,0,0);
+  var now=new Date();
+  var el=document.getElementById("countdown");
+  var days=Math.ceil((deadline-now)/86400000);
+  if(now>deadline)el.innerHTML="<strong>Đợt đăng ký đã kết thúc</strong> — theo dõi kế hoạch xét tuyển bổ sung của từng trường.";
+  else if(days<=1)el.innerHTML="<strong>Hôm nay là hạn chót!</strong>";
+  else el.innerHTML="Tính đến hôm nay chỉ còn <strong>khoảng "+days+" ngày</strong>.";
+})();
+
+(function(){
+  var fills=document.querySelectorAll(".meter-fill");
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function setW(el){el.style.width=el.getAttribute("data-w")+"%";}
+  if(reduce||!("IntersectionObserver" in window)){fills.forEach(setW);return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){setW(e.target);io.unobserve(e.target);}});
+  },{threshold:0.4});
+  fills.forEach(function(f){io.observe(f);});
+})();
+
+function norm(s){
+  return s.toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/đ/g,"d")
+    .replace(/[^a-z0-9\s.,]/g," ")
+    .replace(/\s+/g," ").trim();
+}
+
+var STOP=["diem","chuan","nganh","nam","2024","2025","2026","bao","nhieu","lay","cua","la","gi","co","khong","va","hoc","vien","dai","truong","thi","vao","duoc","den","cho","voi","nao","o","tai","chinh"];
+
+function findMajors(q){
+  var qn=norm(q);
+  var words=qn.split(" ").filter(function(w){return w.length>1&&STOP.indexOf(w)===-1;});
+  if(!words.length)return[];
+  var scored=MAJORS.map(function(m){
+    var mn=norm(m.name+" "+m.school);
+    var sc=0;
+    words.forEach(function(w){if(mn.indexOf(w)!==-1)sc++;});
+    return{m:m,sc:sc};
+  }).filter(function(x){return x.sc>0;});
+  scored.sort(function(a,b){return b.sc-a.sc||b.m.c25-a.m.c25;});
+  var top=scored.length?scored[0].sc:0;
+  return scored.filter(function(x){return x.sc===top;}).slice(0,6).map(function(x){return x.m;});
+}
+
+function majorLine(m){
+  return"<li><b>"+m.name+"</b> ("+m.school+"): chuẩn 2025 là <b>"+fmt(m.c25)+"</b>"+(m.c24?", năm 2024 là "+fmt(m.c24):"")+" — "+AI_LABEL[m.ai].toLowerCase()+"</li>";
+}
+
+function answer(q){
+  var n=norm(q);
+  var numMatch=n.match(/(\d{2}(?:[.,]\d{1,2})?)\s*(?:diem)?/);
+  if(numMatch&&/(do|dau|vao dau|nganh nao|co hoi|hop voi)/.test(n)){
+    var sc=parseFloat(numMatch[1].replace(",","."));
+    if(sc>=15&&sc<=30){
+      var okList=MAJORS.filter(function(m){return sc>=m.c25;}).sort(function(a,b){return b.c25-a.c25;});
+      var near=MAJORS.filter(function(m){return sc<m.c25&&sc>=m.c25-0.75;}).sort(function(a,b){return a.c25-b.c25;});
+      var html="Theo mặt bằng điểm chuẩn 2025: mức <b>"+fmt(sc)+"</b> vượt chuẩn của <b>"+okList.length+"/39 chương trình</b> ở hai trường.";
+      if(okList.length)html+=" Sát mức điểm nhất:<ul>"+okList.slice(0,3).map(majorLine).join("")+"</ul>";
+      if(near.length)html+="Trong tầm với nếu chuẩn hạ nhẹ:<ul>"+near.slice(0,2).map(majorLine).join("")+"</ul>";
+      html+="Muốn xem đủ ba tầng ước mơ – vừa tầm – an toàn, hãy nhập điểm vào <b>mục Tính điểm phía trên</b> nhé.";
+      return html;
+    }
+  }
+  if(/nguyen vong/.test(n)&&/(bao nhieu|toi da|gioi han|may|so luong)/.test(n)){
+    return"Năm 2026, Bộ GD&ĐT quy định mỗi thí sinh đăng ký <b>tối đa 15 nguyện vọng</b> (các năm trước không giới hạn). Trong thời gian hệ thống mở (02/7 – 17h 14/7/2026) được điều chỉnh <b>không giới hạn số lần</b>. Vì vậy nên chia tầng: ~3–4 ước mơ, ~6–7 vừa tầm, ~3–4 an toàn.";
+  }
+  if(/(han|khi nao|ngay nao|bao gio|den bao gio|deadline|luc nao)/.test(n)&&/(dang ky|dieu chinh|nop nguyen vong|nguyen vong)/.test(n)){
+    return"Hệ thống nhận đăng ký và điều chỉnh nguyện vọng <b>từ 02/7 đến 17h00 ngày 14/7/2026</b>. Sau đó nộp lệ phí trực tuyến từ 15/7 đến 17h ngày 21/7/2026. Đừng để sát hạn mới vào hệ thống — các năm trước thường nghẽn mạng ngày cuối!";
+  }
+  if(/(khi nao|bao gio|ngay nao|luc nao)/.test(n)&&/(diem chuan|ket qua|trung tuyen|cong bo|biet do)/.test(n)){
+    return"Các trường công bố điểm chuẩn và kết quả trúng tuyển đợt 1 <b>trước 17h00 ngày 13/8/2026</b> (sau khi hệ thống lọc ảo chạy từ 04/8 đến 10/8). Trong lúc chờ, mọi đối chiếu nên dựa trên mặt bằng 2024–2025 như công cụ này đang làm.";
+  }
+  if(/hoc phi/.test(n)){
+    return"Học phí năm học 2025–2026 (theo công bố của ĐH Thương mại): hệ chuẩn khoảng <b>24–28 triệu đồng/năm</b>; hệ IPOP (định hướng nghề nghiệp quốc tế) khoảng <b>38,5 triệu đồng/năm</b>; các chương trình tiên tiến/song bằng quốc tế 180–260 triệu cho cả khoá. Học phí Học viện Tài chính xem đề án tuyển sinh 2026 trên hvtc.edu.vn. Mức 2026 có thể điều chỉnh nhẹ — luôn đối chiếu đề án chính thức.";
+  }
+  if(/ipop/.test(n)){
+    return"<b>IPOP</b> là chương trình định hướng chuyên sâu nghề nghiệp quốc tế của ĐH Thương mại: nhiều tiếng Anh và thực hành hơn, một số ngành tích hợp chứng chỉ quốc tế (VD: Kế toán/Kiểm toán tích hợp ICAEW CFAB — chuẩn 2025 chỉ <b>24,0</b>), học phí cao hơn hệ chuẩn (~38,5 so với 24–28 triệu/năm). Điểm chuẩn IPOP thường thấp hơn hệ chuẩn 0,4–1,8 điểm — là “cửa sau thông minh” vào ngành hot cho thí sinh mạnh tiếng Anh.";
+  }
+  if(/uu tien/.test(n)){
+    return"Theo quy chế hiện hành: thí sinh đạt tổng <b>từ 22,5 điểm trở lên</b> sẽ có điểm ưu tiên giảm dần theo công thức: <b>ưu tiên thực hưởng = ưu tiên gốc × (30 − tổng điểm) ÷ 7,5</b>. Ví dụ đạt 27 điểm với ưu tiên gốc 0,5 thì chỉ được cộng 0,2. Máy tính điểm ở đầu trang đã tự áp dụng công thức này.";
+  }
+  if(/(ai|tri tue nhan tao|robot|chatgpt)/.test(n)&&/(ke toan|kiem toan|tai chinh|ngan hang|thay the|cuop|mat viec|that nghiep)/.test(n)){
+    return"Theo báo cáo <b>WEF Future of Jobs 2025</b>: đến 2030 có 92 triệu việc bị thay nhưng 170 triệu việc mới sinh ra. Nhóm suy giảm nhanh nhất gồm <b>nhân viên nhập liệu, giao dịch viên ngân hàng, kế toán ghi sổ</b>; nhóm tăng nhanh nhất gồm <b>chuyên gia dữ liệu, fintech, phân tích</b>. Kết luận: ngành tài chính – kế toán không biến mất, nó <b>dịch lên tầng cao hơn</b>. Chọn chuyên ngành nghiêng về xét đoán (kiểm toán, phân tích, rủi ro) + học chứng chỉ ACCA/ICAEW/CFA là cách phòng thủ tốt nhất.";
+  }
+  if(/(an toan|kho bi|khong bi|de khang|chong)/.test(n)&&/(ai|tri tue|thay the|robot)/.test(n)||/nganh nao.*(an toan|nen hoc)/.test(n)){
+    var hi=MAJORS.filter(function(m){return m.ai===3;}).sort(function(a,b){return a.c25-b.c25;});
+    return"Trong 39 chương trình của hai trường, nhóm “đề kháng AI cao” (gắn với xét đoán, trách nhiệm pháp lý, vận hành thực địa hoặc đứng về phía công nghệ) gồm "+hi.length+" lựa chọn. Vài đại diện theo mức điểm từ dễ đến khó:<ul>"+
+      hi.filter(function(m,i){return i%3===0||i===hi.length-1;}).slice(0,5).map(majorLine).join("")+
+      "</ul>Quy tắc chung: tránh các vị trí <b>lặp lại theo mẫu</b>, chọn việc cần <b>phán đoán + giao tiếp + chịu trách nhiệm</b>.";
+  }
+  if(/logistic/.test(n)){
+    return"<b>Logistics</b> là ngành hot nhất TMU 2025: hệ chuẩn lấy <b>27,8</b> (cao nhất trường), hệ IPOP (Logistics & Xuất nhập khẩu) lấy <b>26,6</b>. Vì sao đáng giá: Việt Nam được dự báo thiếu <b>~200.000 nhân sự logistics đến 2030</b>, chỉ 5–7% lao động hiện tại được đào tạo bài bản, ngành tăng trưởng 14–16%/năm (số liệu Hiệp hội VLA). AI tối ưu tuyến đường nhưng con người điều phối khi có sự cố — nghề khó bị thay.";
+  }
+  if(/(acca|icaew|cfab|cfa|chung chi)/.test(n)){
+    return"<b>ACCA, ICAEW CFAB, CFA</b> là các chứng chỉ nghề nghiệp quốc tế của giới kế toán – kiểm toán – tài chính. Chúng quan trọng vì gắn với <b>trách nhiệm hành nghề</b> — thứ AI không thể thi hộ hay ký thay. Mẹo hay: ĐH Thương mại có chương trình <b>Kế toán/Kiểm toán tích hợp ICAEW CFAB (IPOP)</b> với điểm chuẩn 2025 chỉ <b>24,0</b> — học ngành kèm luôn chứng chỉ. Nếu học HVTC, nên bắt đầu ACCA/ICAEW từ năm 2–3.";
+  }
+  if((/(chon|nen)/.test(n)&&/(truong nao|hvtc hay|thuong mai hay|tmu hay)/.test(n))||(/hvtc/.test(n)&&/tmu/.test(n))||/(tai chinh hay thuong mai|thuong mai hay tai chinh)/.test(n)){
+    return"Cả hai đều là trường kinh tế uy tín lâu năm — hãy chọn <b>ngành trước, trường sau</b>. Gợi ý nhanh: thích làm việc với <b>con số, độ chính xác, chuẩn mực</b> → nghiêng về Học viện Tài chính (mạnh kiểm toán, thuế, tài chính). Thích <b>thị trường, khách hàng, sự sôi động</b> → nghiêng về ĐH Thương mại (mạnh marketing, logistics, thương mại điện tử). Với 15 nguyện vọng, tốt nhất là chia đều cả hai trường.";
+  }
+  if(/(diem chuan|lay bao nhieu|bao nhieu diem|chuan bao nhieu)/.test(n)){
+    var found=findMajors(q);
+    if(found.length){
+      return"Điểm chuẩn theo điểm thi THPT (công bố 22/8/2025):<ul>"+found.map(majorLine).join("")+"</ul>Lưu ý: điểm 2026 công bố trước 17h ngày 13/8/2026 và có thể lệch 0,5–1,5 điểm so với 2025.";
+    }
+    return"Mặt bằng 2025: Học viện Tài chính từ <b>21 đến 26,6</b> (cao nhất: Kiểm toán); ĐH Thương mại từ <b>22,5 đến 27,8</b> (cao nhất: Logistics). Bạn hỏi kèm tên ngành cụ thể (VD: “điểm chuẩn Marketing thương mại”) để mình tra chính xác nhé.";
+  }
+  var found2=findMajors(q);
+  if(found2.length&&found2.length<=4){
+    var m0=found2[0];
+    var extra=found2.length>1?"<ul>"+found2.slice(1).map(majorLine).join("")+"</ul>":"";
+    return"<b>"+m0.name+"</b> ("+m0.school+") — chuẩn 2025: <b>"+fmt(m0.c25)+"</b>"+(m0.c24?" (2024: "+fmt(m0.c24)+")":"")+". "+AI_LABEL[m0.ai]+". "+m0.note+" <b>Đầu ra:</b> "+m0.jobs+(extra?"<br>Các chương trình liên quan:"+extra:"");
+  }
+  return"Mình trả lời tốt nhất các câu hỏi về: <b>điểm chuẩn từng ngành</b> của hai trường (2024–2025), <b>quy chế 15 nguyện vọng và các mốc thời gian 2026</b>, <b>học phí, hệ IPOP, điểm ưu tiên</b>, và <b>ngành nào khó bị AI thay thế</b> (theo WEF 2025). Bạn thử bấm một câu gợi ý bên dưới, hoặc hỏi kiểu: “Điểm chuẩn Kiểm toán?”, “26 điểm đỗ ngành nào?” nhé.";
+}
+
+var CHIPS=[
+  "Điểm chuẩn Marketing thương mại?",
+  "25.75 điểm đỗ ngành nào?",
+  "Được đăng ký bao nhiêu nguyện vọng?",
+  "AI có thay thế kế toán không?",
+  "Ngành nào khó bị AI thay thế?",
+  "IPOP là gì?",
+  "Học phí Đại học Thương mại?",
+  "Khi nào biết điểm chuẩn 2026?"
+];
+
+function addMsg(html,who){
+  var log=document.getElementById("chatLog");
+  var div=document.createElement("div");
+  div.className="msg "+who;
+  div.innerHTML=html;
+  log.appendChild(div);
+  log.scrollTop=log.scrollHeight;
+}
+
+function ask(q){
+  if(!q.trim())return;
+  addMsg(q.replace(/</g,"&lt;"),"user");
+  setTimeout(function(){addMsg(answer(q),"bot");},250);
+}
+
+document.getElementById("chatSend").addEventListener("click",function(){
+  var inp=document.getElementById("chatInput");
+  ask(inp.value);inp.value="";inp.focus();
+});
+document.getElementById("chatInput").addEventListener("keydown",function(e){
+  if(e.key==="Enter"){ask(this.value);this.value="";}
+});
+
+(function(){
+  var row=document.getElementById("chipRow");
+  CHIPS.forEach(function(c){
+    var b=document.createElement("button");
+    b.type="button";b.textContent=c;
+    b.addEventListener("click",function(){ask(c);});
+    row.appendChild(b);
+  });
+  addMsg("Xin chào quý phụ huynh và các bạn thí sinh! Mình nắm trong tay điểm chuẩn 2024–2025 của <b>39 chương trình</b> tại Học viện Tài chính & ĐH Thương mại, quy chế tuyển sinh 2026 và dữ liệu WEF về AI – việc làm. Hỏi mình bất cứ điều gì, hoặc bấm câu gợi ý bên dưới nhé.","bot");
+})();
+</script>
+</body>
+</html>
